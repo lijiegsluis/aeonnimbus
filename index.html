@@ -595,6 +595,23 @@ table.tr tbody tr[data-status="closed"] td.tr-horizon{
 .tr-mb-hero .tr-mb-val{font-size:32px;color:var(--gold)}
 .tr-mb-sub{font-family:var(--FM);font-size:8.5px;color:var(--g2);opacity:.75}
 .tr-mbar-note{padding:7px 44px;font-family:var(--FM);font-size:7.5px;color:var(--g2);opacity:.6;border-bottom:1px solid var(--line2)}
+/* ── Regime View ──────────────────────────────────── */
+.tr-regime-view{margin:0 44px 0;border:1px solid rgba(200,131,10,.22);border-radius:3px;background:rgba(200,131,10,.03);padding:22px 28px;margin-bottom:0}
+.tr-regime-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tr-regime-label{font-family:var(--FM);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.tr-regime-date{font-family:var(--FM);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--g2);border:1px solid rgba(200,131,10,.3);padding:3px 8px;border-radius:2px}
+.tr-regime-body{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start}
+.tr-regime-th-label{font-family:var(--FM);font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin-bottom:7px}
+.tr-regime-th-text{font-family:var(--FS);font-size:12.5px;color:var(--g2);line-height:1.72}
+.tr-regime-signals{display:flex;flex-direction:column;gap:7px;min-width:200px}
+.tr-regime-sig{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tr-regime-sig-label{font-family:var(--FM);font-size:8px;letter-spacing:.08em;color:var(--g2);text-transform:uppercase;white-space:nowrap}
+.tr-regime-sig-val{font-family:var(--FM);font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:2px;white-space:nowrap}
+.tr-sig-bull{color:#4ade80;background:rgba(74,222,128,.1)}
+.tr-sig-neut{color:var(--gold);background:rgba(200,131,10,.12)}
+.tr-sig-caut{color:#f87171;background:rgba(248,113,113,.1)}
+@media(max-width:760px){.tr-regime-body{grid-template-columns:1fr}.tr-regime-signals{flex-direction:row;flex-wrap:wrap}.tr-regime-view{margin:0 20px}}
+@media(max-width:520px){.tr-regime-view{margin:0 0}}
 .pc-hero{background:rgba(200,131,10,.04)!important}
 .pc-num-lg{font-size:32px!important;line-height:1.05}
 table.tr thead th{position:sticky;top:0;z-index:3;background:var(--bg1)}
@@ -5228,6 +5245,60 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
   flex-wrap: wrap;
   margin-top: 32px;
 }
+/* ── Framework page ──────────────────────────────── */
+.fw-pillars {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--rule); border-left: 1px solid var(--rule);
+  margin: 0;
+}
+.fw-pillar {
+  padding: 36px 40px; border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.fw-pillar-num {
+  font-family: var(--FM); font-size: 9px; letter-spacing: .2em;
+  color: rgba(200,131,10,.5); margin-bottom: 10px;
+}
+.fw-pillar-title {
+  font-family: var(--FD); font-size: 20px; font-weight: 700;
+  color: var(--white); margin-bottom: 18px; letter-spacing: -.01em;
+}
+.fw-pillar-body p {
+  font-family: var(--FS); font-size: 13px; color: var(--g2);
+  line-height: 1.75; margin: 0 0 11px;
+}
+.fw-pillar-body p:last-child { margin-bottom: 0; }
+.fw-ex {
+  border-left: 2px solid rgba(200,131,10,.4); padding-left: 12px;
+  font-size: 11.5px!important; color: var(--g2)!important;
+  font-style: italic; opacity: .85;
+}
+.fw-guarantee {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule); border-left: 1px solid var(--rule);
+  background: rgba(200,131,10,.03);
+}
+.fw-guar-item {
+  padding: 24px 28px; border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.fw-guar-icon {
+  font-size: 16px; color: var(--gold); flex-shrink: 0; margin-top: 1px;
+}
+.fw-guar-text {
+  font-family: var(--FS); font-size: 12px; color: var(--g2); line-height: 1.65;
+}
+.fw-guar-text strong { color: var(--white); }
+@media(max-width:900px){
+  .fw-pillars { grid-template-columns: 1fr; }
+  .fw-guarantee { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width:520px){
+  .fw-guarantee { grid-template-columns: 1fr; }
+  .fw-pillar { padding: 28px 20px; }
+}
+
 /* ── About page hero banner ──────────────────────── */
 .abt-hero-banner {
   position: relative;
@@ -5301,6 +5372,30 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
 .abt-phil-body {
   font-family: var(--FS); font-size: 14px; color: var(--g2);
   line-height: 1.75; margin: 0;
+}
+
+/* ── About framework strip ───────────────────────── */
+.abt-framework-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule); border-left: 1px solid var(--rule);
+}
+.abt-fw-item {
+  padding: 28px 28px 24px; border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.abt-fw-label {
+  font-family: var(--FM); font-size: 8px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+.abt-fw-val {
+  font-family: var(--FS); font-size: 12.5px; color: var(--g2);
+  line-height: 1.65;
+}
+@media(max-width:900px){
+  .abt-framework-strip { grid-template-columns: repeat(2,1fr); }
+}
+@media(max-width:520px){
+  .abt-framework-strip { grid-template-columns: 1fr; }
 }
 
 /* ── Career timeline ─────────────────────────────── */
@@ -6422,6 +6517,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
   <div class="nlinks" style="display:flex;align-items:center;gap:24px">
     <button class="nbtn on" onclick="sp('home')" data-i18n="nav_home">Home</button>
     <button class="nbtn" onclick="sp('about')">About</button>
+    <button class="nbtn" onclick="sp('framework')">Framework</button>
     <button class="nbtn" onclick="sp('track')" data-i18n="nav_track">Track Record</button>
     <button class="nbtn" onclick="sp('research')" data-i18n="nav_research">Research</button>
     <a class="nbtn" href="/products/">Products</a>
@@ -6488,7 +6584,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
   <div class="hv3-inner">
     <h1 class="hv3-name">LiJie<em>Guo.</em></h1>
     <div class="hv3-right">
-      <div class="hv3-position">Macro &amp; equity research — published before the outcome.</div>
+      <div class="hv3-position">Macro-driven. Pre-committed. Every call on the record before the outcome is known.</div>
       <div class="hv3-proof">
         <strong id="hv3-proof-head">13 for 14.</strong>
         <span id="hv3-proof-body">Every investment call published with full thesis, entry, stop-loss, and position size before the outcome is known. 13 of 14 closed profitable — one stop-out at −46.2%.</span>
@@ -7259,7 +7355,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
   <div class="abt-hero-inner">
     <div class="pgtag" style="color:rgba(200,166,80,.85)">Independent Macro &amp; Equity Research · London</div>
     <h2 class="pgtitle" style="color:#fff">LiJie <em>Guo.</em></h2>
-    <p class="pgsub" style="color:rgba(255,255,255,.72)">Spanish-born, ethnically Chinese. Based in London. Independent macro and equity research analyst — publishing every investment call before the outcome is known.</p>
+    <p class="pgsub" style="color:rgba(255,255,255,.72)">I look for structural mis-pricings — markets where capital has followed a narrative that the data no longer supports. Every call is published with full thesis, entry, stop-loss, and size before the outcome is known. 92.9% hit rate. One stop-out on the record. Nothing deleted.</p>
   </div>
 </div>
 
@@ -7281,6 +7377,26 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
   <div class="abt-phil-label">Investment Philosophy</div>
   <blockquote class="abt-phil-quote">"The world is always mispriced somewhere. Capital follows narratives. Narratives follow power. Most investors read the price. This is about reading what moves it."</blockquote>
   <p class="abt-phil-body"><em>Aeon Nimbus</em> is an independent macro and equity research platform built on a single principle: every formal investment call is published with full thesis, entry, stop-loss, and position size <strong>before the outcome is known</strong>. No retrospective commentary. No curated track records. The research covers global macro, single-stock equity, geopolitical market dynamics, and central bank policy — combined with proprietary algorithmic strategies across 6 FX/commodity pairs and 7 systematic equity models.</p>
+</div>
+
+<!-- Investment Framework summary on About -->
+<div class="abt-framework-strip">
+  <div class="abt-fw-item">
+    <div class="abt-fw-label">Entry trigger</div>
+    <div class="abt-fw-val">Structural mis-pricing — a quantifiable gap between what consensus believes and what the data shows, with a clear catalyst to close it.</div>
+  </div>
+  <div class="abt-fw-item">
+    <div class="abt-fw-label">Sizing logic</div>
+    <div class="abt-fw-val">Conviction-weighted, regime-dependent. Max single position 15%. Size set before entry — never adjusted up after a thesis is in motion.</div>
+  </div>
+  <div class="abt-fw-item">
+    <div class="abt-fw-label">Stop discipline</div>
+    <div class="abt-fw-val">Stop-loss pre-committed at the thesis level, not the price level. IREN re-entry stopped at $20.00: the thesis broke, the stop fired. 1 of 15 calls.</div>
+  </div>
+  <div class="abt-fw-item">
+    <div class="abt-fw-label">Exit rules</div>
+    <div class="abt-fw-val">Target exit when valuation fully discounts the thesis. MRVL closed at $300 — not because the stock stopped moving, but because the mis-pricing was resolved.</div>
+  </div>
 </div>
 
 <!-- Career timeline -->
@@ -7503,6 +7619,84 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
 <footer><div class="flogo">LiJie Guo · Aeon Nimbus Research</div><div class="flinks"><span class="flnk ul-draw" onclick="sp('home')">Home</span><span class="flnk ul-draw" onclick="sp('research')">Research</span><span class="flnk ul-draw" onclick="sp('track')">Track Record</span><span class="flnk ul-draw" onclick="sp('tools')">Strategies</span><span class="flnk ul-draw" onclick="sp('portfolios')">Research Lab</span><span class="flnk ul-draw" onclick="sp('services')">Services</span><span class="flnk ul-draw" onclick="sp('contact')">Contact</span><a class="flnk" href="https://www.linkedin.com/in/lijieguo-es/" target="_blank">LinkedIn ↗</a></div></footer>
 </div>
 
+<!-- ═══════════════ FRAMEWORK ══════════════════════ -->
+<div class="pg" id="pg-framework">
+<div class="pghd reveal">
+  <div class="pgtag">Investment Process</div>
+  <h2 class="pgtitle">The <em>Framework</em></h2>
+  <p class="pgsub">Every call follows the same four-stage process — built before entry, executed with discipline, never revised after the fact.</p>
+</div>
+
+<!-- Four pillars -->
+<div class="fw-pillars">
+  <div class="fw-pillar">
+    <div class="fw-pillar-num">01</div>
+    <div class="fw-pillar-title">Thesis Construction</div>
+    <div class="fw-pillar-body">
+      <p>A formal call begins only when there is a quantifiable structural mis-pricing: a gap between what consensus expects and what the data shows, with a named catalyst that will close it on a defined timeline.</p>
+      <p>Narratives, momentum, and sentiment are disqualified. The question is always: what does the market think will happen, what do I think will happen, and why is there a difference the market has not yet priced?</p>
+      <p class="fw-ex">Example — Oracle (Apr 2026): Consensus modelled mid-single-digit cloud growth. Backlog data implied a 2–3× revenue inflection over 18 months. The mis-pricing was quantifiable. The catalyst (backlog converting to revenue) was timed.</p>
+    </div>
+  </div>
+  <div class="fw-pillar">
+    <div class="fw-pillar-num">02</div>
+    <div class="fw-pillar-title">Entry &amp; Sizing</div>
+    <div class="fw-pillar-body">
+      <p>Entry price, stop-loss level, and position size are fixed before the trade is entered. No subsequent adjustments are made to the size after entry unless the thesis changes materially.</p>
+      <p>Position sizing is conviction-weighted and regime-dependent. A high-conviction, high-asymmetry thesis in a constructive macro regime earns a larger allocation. Single-position maximum: 15% of portfolio (demonstrated by NVDA, MU). No position that cannot be fully lost without damaging the overall record.</p>
+      <p class="fw-ex">The stop-loss is not set as a percentage below entry — it is set at the level where the thesis breaks. If the reason for owning the position is gone, the position is gone.</p>
+    </div>
+  </div>
+  <div class="fw-pillar">
+    <div class="fw-pillar-num">03</div>
+    <div class="fw-pillar-title">Stop Discipline</div>
+    <div class="fw-pillar-body">
+      <p>The stop-loss is pre-committed and non-negotiable. It represents the thesis invalidation level — the price at which the original argument no longer holds. It is published with the initial call. It fires without discretion.</p>
+      <p>A stop-out is not a failure of the process — it is the process working. The job of a stop is to preserve capital for the next high-conviction opportunity.</p>
+      <p class="fw-ex">IREN re-entry (Jul–Nov 2026): Stopped at $20.00 for a blended −46.2% loss. The AI data-centre power thesis broke on deteriorating unit economics and rising capital costs. The stop fired at the thesis break level, not at an arbitrary percentage. 1 of 15 calls.</p>
+    </div>
+  </div>
+  <div class="fw-pillar">
+    <div class="fw-pillar-num">04</div>
+    <div class="fw-pillar-title">Exit Rules</div>
+    <div class="fw-pillar-body">
+      <p>Positions are closed when the original thesis is fully discounted by the market — when the mis-pricing that justified the entry no longer exists. This may happen before the target price if the market re-rates faster than expected.</p>
+      <p>Target prices are valuation-anchored, not momentum-based. The position is closed when price converges to the fundamental value implied by the original thesis — not because the stock has had a good run.</p>
+      <p class="fw-ex">MRVL (Apr–Jul 2026): Published at $62.14, closed at $300. The thesis was AI-driven data centre silicon demand pulling forward revenue that consensus had modelled three years out. At $300, the mis-pricing was resolved. Position closed on valuation grounds.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Process guarantee bar -->
+<div class="fw-guarantee">
+  <div class="fw-guar-item">
+    <div class="fw-guar-icon">⌁</div>
+    <div class="fw-guar-text"><strong>Pre-committed.</strong> Every parameter fixed before the outcome begins.</div>
+  </div>
+  <div class="fw-guar-item">
+    <div class="fw-guar-icon">◈</div>
+    <div class="fw-guar-text"><strong>Transparent.</strong> Published on Substack before every trade plays out.</div>
+  </div>
+  <div class="fw-guar-item">
+    <div class="fw-guar-icon">⊘</div>
+    <div class="fw-guar-text"><strong>Permanent.</strong> Losses included. Nothing deleted. Nothing revised after the fact.</div>
+  </div>
+  <div class="fw-guar-item">
+    <div class="fw-guar-icon">◉</div>
+    <div class="fw-guar-text"><strong>Auditable.</strong> Every call timestamped and publicly archived on Substack.</div>
+  </div>
+</div>
+
+<div class="pghd" style="border-top:1px solid var(--line2);border-bottom:none;padding-top:28px;padding-bottom:0">
+  <div style="display:inline-flex;gap:12px">
+    <button class="nbtn on" style="font-size:11px;padding:10px 20px" onclick="sp('track')">View Track Record →</button>
+    <a href="https://aeonnimbus.substack.com" target="_blank" class="nbtn" style="font-size:11px;padding:10px 20px;text-decoration:none">Research on Substack ↗</a>
+  </div>
+</div>
+
+<footer><div class="flogo">LiJie Guo · Aeon Nimbus Research</div><div class="flinks"><span class="flnk ul-draw" onclick="sp('home')">Home</span><span class="flnk ul-draw" onclick="sp('about')">About</span><span class="flnk ul-draw" onclick="sp('track')">Track Record</span><span class="flnk ul-draw" onclick="sp('research')">Research</span><span class="flnk ul-draw" onclick="sp('contact')">Contact</span></div></footer>
+</div><!-- /pg-framework -->
+
 <!-- ═══════════════ TRACK RECORD ════════════════════ -->
 <div class="pg" id="pg-track">
 <div class="pghd reveal" style="padding-top:28px;padding-bottom:20px">
@@ -7514,6 +7708,42 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
     <a href="assets/Q2-2026-investor-letter.pdf" target="_blank" download style="display:inline-flex;align-items:center;gap:8px;font-family:var(--FM);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(200,131,10,.35);padding:9px 16px;border-radius:2px;text-decoration:none;transition:border-color .15s,background .15s">&#8595;&nbsp;Q2 2026 Investor Letter (PDF)</a>
   </div>
 </div>
+<!-- ══ CURRENT REGIME VIEW ════════════════════════ -->
+<div class="tr-regime-view">
+  <div class="tr-regime-header">
+    <div class="tr-regime-label">Current Regime View</div>
+    <div class="tr-regime-date">Q4 2026</div>
+  </div>
+  <div class="tr-regime-body">
+    <div class="tr-regime-thesis">
+      <div class="tr-regime-th-label">Structural thesis</div>
+      <div class="tr-regime-th-text">AI infrastructure supercycle — phase two. The first phase (2024–Q2 2026) was dominated by the hyperscaler capex trade: data centre build-out, power, and GPU supply chain. Phase two is the application layer: software companies with durable AI-driven revenue that the consensus model has not yet repriced.</div>
+    </div>
+    <div class="tr-regime-signals">
+      <div class="tr-regime-sig">
+        <div class="tr-regime-sig-label">AI Infra</div>
+        <div class="tr-regime-sig-val tr-sig-bull">Supercycle · Phase 2</div>
+      </div>
+      <div class="tr-regime-sig">
+        <div class="tr-regime-sig-label">Cloud Capex</div>
+        <div class="tr-regime-sig-val tr-sig-bull">Accelerating</div>
+      </div>
+      <div class="tr-regime-sig">
+        <div class="tr-regime-sig-label">HBM / DRAM</div>
+        <div class="tr-regime-sig-val tr-sig-bull">Structurally tight</div>
+      </div>
+      <div class="tr-regime-sig">
+        <div class="tr-regime-sig-label">Rate regime</div>
+        <div class="tr-regime-sig-val tr-sig-neut">Easing cycle · shallow</div>
+      </div>
+      <div class="tr-regime-sig">
+        <div class="tr-regime-sig-label">AI power cycle</div>
+        <div class="tr-regime-sig-val tr-sig-caut">Thesis reset post-IREN</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="tr-mbar">
   <div class="tr-mb">
     <div class="tr-mb-lbl">Total calls</div>
@@ -7730,6 +7960,8 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
     <div id="upnl-wret-wrap" style="text-align:right;display:none">
       <div style="font-family:var(--FM);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--g2);margin-bottom:5px">Weighted return · open</div>
       <div id="upnl-wret" style="font-family:var(--FM);font-size:22px;font-weight:700;letter-spacing:-.01em">—</div>
+      <div style="font-family:var(--FM);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:10px;margin-bottom:4px">Total P&amp;L · all positions</div>
+      <div id="upnl-total-mini" style="font-family:var(--FM);font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--gold)">—</div>
     </div>
   </div>
   <div id="upnl-breakdown" style="padding:16px 24px;display:none;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;border-top:1px solid var(--line2);background:var(--bg1)"></div>
@@ -7784,11 +8016,21 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
   </div>
 </div>
 
-<div class="tr-section-lbl" style="padding-top:20px">Methodology &amp; Disclosures</div>
-<div class="trnote" id="tr-methodology" style="margin:0 44px 0">
-  <p><strong>Methodology:</strong> Every call is published on Substack with entry price, stop-loss, position size, and full thesis — before the outcome is known. Returns are calculated from the published entry price to exit price. Open P&amp;L uses live prices. S&amp;P 500 benchmark starts from 08 Apr 2026, the date of the first call. All positions, including losses, remain on the record and are never edited or deleted.</p>
-  <p style="margin-top:10px;font-style:normal;color:var(--g2)">&#9888;&nbsp; The track record now includes one stop-out: IREN re-entry (Jul–Nov 2026) was stopped at $20.00 for a blended loss of −46.2%. 13 of 14 closed positions were profitable. The worst winning closed call is +2.3% (FN re-entry). Hit rate: 92.9%. This is a live, transparent record — all positions including losses remain permanently on the record.</p>
+<div class="tr-section-lbl" style="padding-top:20px">Methodology &amp; Risk Management</div>
+<div id="tr-methodology" style="margin:0 44px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:3px;overflow:hidden">
+  <div style="padding:28px 32px;border-right:1px solid var(--line2)">
+    <div style="font-family:var(--FM);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Methodology</div>
+    <p style="font-family:var(--FS);font-size:12.5px;color:var(--g2);line-height:1.75;margin:0 0 12px">Every call is published on Substack with entry price, stop-loss, position size, and full thesis — before the outcome is known. Returns are calculated from the published entry price to exit price. Open P&amp;L uses live market prices. All positions, including losses, remain on the record and are never edited or deleted.</p>
+    <p style="font-family:var(--FS);font-size:12.5px;color:var(--g2);line-height:1.75;margin:0">S&amp;P 500 benchmark starts 08 Apr 2026 (date of first call). Alpha = per-call return minus S&amp;P return over the identical holding period. Portfolio-weighted return weights each closed call by its published position size.</p>
+  </div>
+  <div style="padding:28px 32px;background:rgba(200,131,10,.03)">
+    <div style="font-family:var(--FM);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Risk Management</div>
+    <p style="font-family:var(--FS);font-size:12.5px;color:var(--g2);line-height:1.75;margin:0 0 12px">Stop-losses are pre-committed at the thesis level, not the price level. The stop is set before entering a position and represents the point at which the original thesis is invalidated — not simply a percentage below entry.</p>
+    <p style="font-family:var(--FS);font-size:12.5px;color:var(--g2);line-height:1.75;margin:0 0 12px">Maximum single position: 15% of portfolio. Position sizing is conviction-weighted and regime-dependent — not fixed fractional.</p>
+    <p style="font-family:var(--FS);font-size:12px;color:var(--g2);line-height:1.7;margin:0;border-left:2px solid rgba(200,131,10,.4);padding-left:12px">&#9888;&nbsp;One stop-out on the record: IREN re-entry (Jul–Nov 2026) stopped at $20.00 for a blended −46.2% loss. The AI power thesis broke on deteriorating economics; the stop fired as designed. 13 of 14 closed positions were profitable.</p>
+  </div>
 </div>
+<style>@media(max-width:680px){#tr-methodology{grid-template-columns:1fr!important}#tr-methodology>div:first-child{border-right:none!important;border-bottom:1px solid var(--line2)}}</style>
 <footer><div class="flogo">LiJie Guo · Aeon Nimbus Research</div><div class="flinks"><span class="flnk ul-draw" onclick="sp('home')">Home</span><span class="flnk ul-draw" onclick="sp('research')">Research</span><span class="flnk ul-draw" onclick="sp('track')">Track Record</span><span class="flnk ul-draw" onclick="sp('tools')">Strategies</span><span class="flnk ul-draw" onclick="sp('portfolios')">Research Lab</span><span class="flnk ul-draw" onclick="sp('services')">Services</span><span class="flnk ul-draw" onclick="sp('contact')">Contact</span><a class="flnk" href="https://www.linkedin.com/in/lijieguo-es/" target="_blank">LinkedIn ↗</a></div></footer>
 </div>
 
@@ -10805,7 +11047,7 @@ function sp(id){
     if(id==='portfolios' && typeof hidePortFund==='function') hidePortFund();
   },current?120:0);
   document.querySelectorAll('.nbtn').forEach((b,i)=>{
-    const map=[['home'],['about'],['track'],['research'],['pitcher'],['markets'],['portfolios','tools','strats'],['services'],['contact']];
+    const map=[['home'],['about'],['framework'],['track'],['research'],['pitcher'],['markets'],['portfolios','tools','strats'],['services'],['contact']];
     b.classList.toggle('on',(map[i]||[]).includes(id));
   });
 }
@@ -15126,19 +15368,22 @@ function exportPortExcel(){
     }
 
     var cFmt = fmt(closed);
-    var cEl = document.getElementById('upnl-closed-lbl');
-    var uEl = document.getElementById('upnl-open-lbl');
-    var tEl = document.getElementById('upnl-total-lbl');
+    var cEl  = document.getElementById('upnl-closed-lbl');
+    var uEl  = document.getElementById('upnl-open-lbl');
+    var tEl  = document.getElementById('upnl-total-lbl');
+    var tmEl = document.getElementById('upnl-total-mini');
     if(cEl){ cEl.textContent = cFmt.str; cEl.style.color = cFmt.pos ? '#4ade80' : '#f87171'; }
     if(!unrealReady){
       /* Finnhub not yet responded — leave unrealized + total as placeholder */
       if(uEl){ uEl.textContent = '—'; uEl.style.color = ''; }
       if(tEl){ tEl.textContent = cFmt.str; tEl.style.color = cFmt.pos ? 'var(--gold)' : '#f87171'; }
+      if(tmEl){ tmEl.textContent = cFmt.str; tmEl.style.color = cFmt.pos ? 'var(--gold)' : '#f87171'; }
     } else {
       var uFmt = fmt(unreal);
       var tFmt = fmt(closed + unreal);
       if(uEl){ uEl.textContent = uFmt.str; uEl.style.color = uFmt.pos ? '#4ade80' : '#f87171'; }
       if(tEl){ tEl.textContent = tFmt.str; tEl.style.color = tFmt.pos ? 'var(--gold)' : '#f87171'; }
+      if(tmEl){ tmEl.textContent = tFmt.str; tmEl.style.color = tFmt.pos ? 'var(--gold)' : '#f87171'; }
     }
   };
   /* Paint realized P&L immediately — no need to wait for Finnhub */

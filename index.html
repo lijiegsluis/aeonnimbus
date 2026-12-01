@@ -507,6 +507,39 @@ table.tr td{padding:11px 12px;color:var(--white2);vertical-align:middle}
 table.tr td.tr-ret{font-size:20px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 table.tr td.tr-pnl{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 
+/* ── Open row: gold left accent, subtle warm tint ── */
+table.tr tbody tr[data-status="open"]{
+  border-left:2px solid rgba(200,131,10,.55);
+  background:rgba(200,131,10,.018);
+}
+table.tr tbody tr[data-status="open"]:hover{background:rgba(200,131,10,.045)}
+
+/* ── Closed row: de-emphasise supporting columns ── */
+table.tr tbody tr[data-status="closed"] td.tr-dir,
+table.tr tbody tr[data-status="closed"] td.tr-target,
+table.tr tbody tr[data-status="closed"] td.tr-stop,
+table.tr tbody tr[data-status="closed"] td.tr-horizon{
+  color:var(--g2);font-size:9.5px;opacity:.7
+}
+
+/* ── Holding period sub-line under return ── */
+.tr-ret-dur{
+  display:block;font-family:var(--FM);font-size:8px;font-weight:400;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--g2);
+  margin-top:3px;line-height:1
+}
+
+/* ── Progress-to-target bar ── */
+.tr-prog-bar{
+  display:block;height:3px;background:rgba(255,255,255,.07);
+  border-radius:2px;margin-top:6px;overflow:hidden;width:100%;min-width:40px
+}
+.tr-prog-fill{
+  display:block;height:100%;border-radius:2px;
+  transition:width .6s cubic-bezier(.4,0,.2,1),background .4s;
+  width:0%
+}
+
 /* ── Track Record: sticky Ticker on scroll (tablet+) ── */
 @media(min-width:621px){
   table.tr{min-width:1020px}
@@ -534,9 +567,18 @@ table.tr td.tr-pnl{font-size:11px;font-weight:600;font-variant-numeric:tabular-n
   table.tr td.tdtk::before{display:none}
   /* Status row full-width */
   table.tr td:nth-child(9){grid-column:1/3}
-  /* ROI prominent */
-  table.tr td.tr-roi{font-size:14px;font-weight:700}
-  table.tr td.tr-ret{font-weight:700;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
+  /* Return prominent — full width, large */
+  table.tr td.tr-ret{font-weight:700;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums;grid-column:1/3}
+  /* ROI + P&L full width for open positions */
+  table.tr tbody tr[data-status="open"] td.tr-roi,
+  table.tr tbody tr[data-status="open"] td.tr-pnl{font-size:14px;font-weight:700;grid-column:span 1}
+  /* De-emphasised columns hidden on mobile for closed rows */
+  table.tr tbody tr[data-status="closed"] td.tr-dir,
+  table.tr tbody tr[data-status="closed"] td.tr-target,
+  table.tr tbody tr[data-status="closed"] td.tr-stop,
+  table.tr tbody tr[data-status="closed"] td.tr-horizon{display:none}
+  /* Progress bar hides on mobile */
+  .tr-prog-bar{display:none}
 }
 .tdtk{font-weight:700;color:var(--gold)}.tdl{color:#4ade80}.tds{color:#f87171}
 .bdg{padding:3px 9px;font-size:8px;letter-spacing:.09em;text-transform:uppercase}
@@ -559,6 +601,42 @@ table.tr thead th{position:sticky;top:0;z-index:3;background:var(--bg1)}
 @media(max-width:600px){#pg-track .pghd+div[style*="grid-template-columns"]{grid-template-columns:1fr!important}}
 .trnote{padding:16px 44px;margin-bottom:24px;background:rgba(196,154,42,.05);border-left:3px solid var(--gold)}
 .trnote p{font-family:var(--FS);font-size:13px;color:var(--white3);line-height:1.7;font-style:italic}
+
+/* ── Open position mini-cards in upnl-breakdown ── */
+.upnl-pos-card{
+  background:var(--bg2);border:1px solid rgba(200,131,10,.18);border-radius:4px;
+  padding:14px 16px;display:flex;flex-direction:column;gap:9px;
+  position:relative;overflow:hidden;
+}
+.upnl-pos-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),rgba(200,131,10,.2));
+}
+.upnl-pos-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.upnl-pos-tk{
+  font-family:var(--FM);font-size:14px;font-weight:700;color:var(--gold);
+  letter-spacing:-.01em
+}
+.upnl-pos-roi{
+  font-family:var(--FM);font-size:10px;font-weight:700;padding:3px 9px;
+  border-radius:2px;letter-spacing:.04em
+}
+.upnl-pos-row{
+  display:grid;grid-template-columns:auto 1fr auto 1fr;gap:3px 10px;
+  align-items:baseline
+}
+.upnl-pos-lbl{
+  font-family:var(--FM);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--g2);white-space:nowrap
+}
+.upnl-pos-val{
+  font-family:var(--FM);font-size:11px;color:var(--white2);
+  font-variant-numeric:tabular-nums;text-align:right
+}
+@media(max-width:600px){
+  .upnl-pos-card{padding:12px 14px}
+  #upnl-breakdown{grid-template-columns:1fr 1fr!important}
+}
 .trnote strong{color:var(--gold);font-style:normal}
 
 /* ═══ TOOLS PAGE ════════════════════════════════════ */
@@ -7451,6 +7529,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
     <div class="tr-mb-lbl">Avg. return · closed</div>
     <div class="tr-mb-val" id="tr-avgret">—</div>
     <div class="tr-mb-sub" id="tr-winloss-sub">Realised P&amp;L</div>
+    <div id="tr-mb-mini-spark" style="margin-top:8px;opacity:.8"></div>
   </div>
   <div class="tr-mb">
     <div class="tr-mb-lbl">Capital deployed</div>
@@ -7463,7 +7542,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
     <div class="tr-mb-sub">Avg. per closed call vs S&amp;P over the same holding period · S&amp;P since first call: <span id="tr-spx-ret">—</span></div>
   </div>
 </div>
-<div class="tr-mbar-note">Live prices · alpha = call return − S&amp;P 500 return between each call's publish and exit dates · <a href="#tr-methodology" style="color:inherit;text-decoration:underline;text-underline-offset:2px">methodology ↓</a></div>
+<div class="tr-mbar-note">Live prices · alpha = call return − S&amp;P 500 return between each call's publish and exit dates · <a href="#tr-methodology" style="color:inherit;text-decoration:underline;text-underline-offset:2px">methodology ↓</a><span id="tr-price-ts" style="margin-left:12px;opacity:0;transition:opacity .4s;color:var(--gold);letter-spacing:.04em"></span></div>
 <!-- hidden element keeps tr-openret wired for JS -->
 <span id="tr-openret" style="display:none"></span>
 <div id="tr-sparkline-wrap" style="display:none">
@@ -7653,7 +7732,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
       <div id="upnl-wret" style="font-family:var(--FM);font-size:22px;font-weight:700;letter-spacing:-.01em">—</div>
     </div>
   </div>
-  <div id="upnl-breakdown" style="padding:12px 24px;display:none;flex-wrap:wrap;gap:8px 18px;border-top:1px solid var(--line2);background:var(--bg1)"></div>
+  <div id="upnl-breakdown" style="padding:16px 24px;display:none;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;border-top:1px solid var(--line2);background:var(--bg1)"></div>
   <span id="upnl-dollar" style="display:none"></span>
   <span id="upnl-best" style="display:none"></span>
   <span id="upnl-best-sub" style="display:none"></span>
@@ -13777,23 +13856,36 @@ function exportPortExcel(){
       const retStyle  = isClosed ? ` style="color:${isWin?'#4ade80':'#f87171'};font-weight:700"` : '';
       const retTxt    = isClosed ? call.return : '—';
       const exitPx    = isClosed && call.exitPrice ? '$'+Number(call.exitPrice).toFixed(2) : '—';
+
+      // Holding period for closed rows
+      let holdStr = '';
+      if(isClosed && call.pubDate && call.exitDate){
+        const ms = new Date(call.exitDate) - new Date(call.pubDate);
+        const days = Math.round(ms / 86400000);
+        holdStr = `<span class="tr-ret-dur">${days}d</span>`;
+      }
+
+      // Progress-to-target for open rows (% of entry→target distance covered by live price — set later by paint)
+      const progressHtml = isClosed ? '' : `<span class="tr-prog-bar"><span class="tr-prog-fill" data-entry="${call.entry||''}" data-target="${call.target||''}" data-stop="${call.stop||''}"></span></span>`;
+
       const row = document.createElement('tr');
       row.dataset.rssId = item.guid||item.link||ticker;
-      row.dataset.sym   = displayTk;        /* '$MELI' etc — used by price refresh */
-      row.dataset.entry = call.entry||'';   /* raw numeric string */
-      row.dataset.callPubdate = call.pubDate||''; /* identifies this specific call instance */
-      row.dataset.exitDate = call.exitDate||''; /* used by the range-filterable equity curve */
+      row.dataset.sym   = displayTk;
+      row.dataset.entry = call.entry||'';
+      row.dataset.callPubdate = call.pubDate||'';
+      row.dataset.exitDate = call.exitDate||'';
+      row.dataset.status = isClosed ? 'closed' : 'open';
       row.innerHTML = [
         `<td data-label="Date">${dateStr}</td>`,
         `<td class="tdtk" data-label="Ticker">${tkHtml}</td>`,
-        `<td class="${dirCls}" data-label="Dir">${dir}</td>`,
+        `<td class="${dirCls} tr-dir" data-label="Dir">${dir}</td>`,
         `<td data-label="Entry">${fmt(call.entry)}${call.lotCount > 1 ? `<span style="display:block;font-size:10px;color:var(--g2);margin-top:2px">${call.lotCount} lots · blended</span>` : ''}</td>`,
-        `<td data-label="Target">${fmt(call.target)}</td>`,
-        `<td data-label="Stop">${fmt(call.stop)}</td>`,
+        `<td class="tr-target" data-label="Target">${fmt(call.target)}</td>`,
+        `<td class="tr-stop" data-label="Stop">${fmt(call.stop)}</td>`,
         `<td data-label="Size">${call.size||'—'}</td>`,
-        `<td data-label="Horizon">${call.horizon||'—'}</td>`,
+        `<td class="tr-horizon" data-label="Horizon">${call.horizon||'—'}</td>`,
         `<td data-label="Status"><span class="bdg ${badgeCls}">${badgeTxt}</span></td>`,
-        `<td class="tr-ret" data-label="Return"${retStyle}>${retTxt}</td>`,
+        `<td class="tr-ret" data-label="Return"${retStyle}>${retTxt}${holdStr}${progressHtml}</td>`,
         `<td class="tr-last" data-label="Last Price">${exitPx}</td>`,
         `<td class="tr-roi" data-label="ROI">${isClosed?'—':' —'}</td>`,
         `<td class="tr-pnl" data-label="P&L $">${isClosed?'—':'—'}</td>`
@@ -14422,6 +14514,25 @@ function exportPortExcel(){
     if(el('tr-qv-avgret')){ el('tr-qv-avgret').textContent = fmt(avgRet); el('tr-qv-avgret').style.color = avgRet===null||avgRet>=0 ? 'var(--white)' : '#f87171'; }
     if(el('tr-deployed')) el('tr-deployed').textContent = deployed>0 ? deployed.toFixed(0)+'%' : '—';
 
+    /* Mini cumulative-return sparkline inside the Avg Return tile */
+    (function(){
+      var sparkEl = el('tr-mb-mini-spark');
+      if(!sparkEl || closedRets.length < 2) return;
+      var W = 80, H = 28, pad = 2;
+      var cum = 0, pts = closedRets.slice().reverse().map(function(r){ cum += r; return cum; });
+      var minV = Math.min(0, Math.min.apply(null,pts));
+      var maxV = Math.max.apply(null,pts);
+      var span = (maxV - minV) || 1;
+      var xf = function(i){ return pad + (i/(pts.length-1))*(W-pad*2); };
+      var yf = function(v){ return H-pad - ((v-minV)/span)*(H-pad*2); };
+      var lineD = 'M'+pts.map(function(v,i){ return xf(i).toFixed(1)+','+yf(v).toFixed(1); }).join(' L');
+      var lastX = xf(pts.length-1), lastY = yf(pts[pts.length-1]);
+      sparkEl.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" style="width:'+W+'px;height:'+H+'px;display:block;overflow:visible">'+
+        '<path d="'+lineD+'" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>'+
+        '<circle cx="'+lastX.toFixed(1)+'" cy="'+lastY.toFixed(1)+'" r="2.2" fill="var(--gold)"/>'+
+        '</svg>';
+    })();
+
     /* ── Hero equity curve — draws the actual cumulative realised P&L
        across closed calls, in chronological order (DOM rows are newest-first
        via insertBefore, so reverse to get oldest→newest). ── */
@@ -14771,6 +14882,25 @@ function exportPortExcel(){
       if(item.lastCell){
         item.lastCell.textContent = '$'+Number(price).toFixed(2);
         item.lastCell.style.color = 'var(--white2,#ccc)';
+
+        /* Progress bar toward target — find fill element in same row */
+        var row = item.lastCell.closest('tr');
+        if(row){
+          var fill = row.querySelector('.tr-prog-fill');
+          if(fill){
+            var entryP  = parseFloat(fill.dataset.entry  || '0');
+            var targetP = parseFloat(fill.dataset.target || '0');
+            var stopP   = parseFloat(fill.dataset.stop   || '0');
+            if(entryP > 0 && targetP > 0){
+              var range = targetP - entryP;
+              var pct   = range !== 0 ? Math.max(0, Math.min(100, (price - entryP) / range * 100)) : 0;
+              var isAboveEntry = price >= entryP;
+              fill.style.width = pct.toFixed(1) + '%';
+              fill.style.background = isAboveEntry ? 'rgba(74,222,128,.7)' : 'rgba(248,113,113,.7)';
+              fill.parentElement.title = '$'+Number(price).toFixed(2)+' · '+(pct>=0?'+':'')+pct.toFixed(1)+'% toward target';
+            }
+          }
+        }
       }
       if(item.roiCell){
         var roi = (price - item.entry) / item.entry * 100;
@@ -14833,17 +14963,30 @@ function exportPortExcel(){
 
         var dollarPnl = aum * (w / 100) * (roi / 100);
         var sign = roi >= 0 ? '+' : '';
-        var cls  = roi >= 0 ? 'color:#4ade80' : 'color:#f87171';
+        var roiCol = roi >= 0 ? '#4ade80' : '#f87171';
+        var roiBg  = roi >= 0 ? 'rgba(74,222,128,.1)' : 'rgba(248,113,113,.08)';
         var dSign = dollarPnl >= 0 ? '+' : '-';
         var dAbs  = Math.abs(dollarPnl);
         var dStr  = dAbs >= 1e6
           ? dSign+'$'+(dAbs/1e6).toFixed(2)+'M'
           : dSign+'$'+Math.round(dAbs).toLocaleString('en-US');
-        rowsHtml += '<span style="font-family:var(--FM);font-size:10px;white-space:nowrap">'+
-          '<span style="color:var(--gold);font-weight:600">'+item.displaySym+'</span>'+
-          ' <span style="'+cls+'">'+sign+roi.toFixed(1)+'%</span>'+
-          ' <span style="color:var(--g2)">('+dStr+')</span>'+
-          '</span>';
+        var livePx = prices[item.sym];
+        var livePxStr = livePx != null ? '$'+Number(livePx).toFixed(2) : '—';
+        var entryStr = item.entry ? '$'+Number(item.entry).toFixed(2) : '—';
+        rowsHtml += '<div class="upnl-pos-card">'+
+          '<div class="upnl-pos-top">'+
+            '<span class="upnl-pos-tk">'+item.displaySym+'</span>'+
+            '<span class="upnl-pos-roi" style="color:'+roiCol+';background:'+roiBg+'">'+sign+roi.toFixed(1)+'%</span>'+
+          '</div>'+
+          '<div class="upnl-pos-row">'+
+            '<span class="upnl-pos-lbl">Entry</span><span class="upnl-pos-val">'+entryStr+'</span>'+
+            '<span class="upnl-pos-lbl">Live</span><span class="upnl-pos-val" style="color:var(--white)">'+livePxStr+'</span>'+
+          '</div>'+
+          '<div class="upnl-pos-row">'+
+            '<span class="upnl-pos-lbl">Size</span><span class="upnl-pos-val">'+w+'%</span>'+
+            '<span class="upnl-pos-lbl">P&amp;L</span><span class="upnl-pos-val" style="color:'+roiCol+';font-weight:700">'+dStr+'</span>'+
+          '</div>'+
+        '</div>';
       });
 
       if(totalWeight > 0){
@@ -14869,7 +15012,7 @@ function exportPortExcel(){
           if(bestSubEl) bestSubEl.textContent = bestSym;
         }
         if(countEl) countEl.textContent = items.length;
-        if(brkEl){ brkEl.innerHTML = rowsHtml; brkEl.style.display = rowsHtml ? 'flex' : 'none'; }
+        if(brkEl){ brkEl.innerHTML = rowsHtml; brkEl.style.display = rowsHtml ? 'grid' : 'none'; }
 
         /* store for combined total */
         window._trUnrealPnl = totalDollar;
@@ -14882,6 +15025,17 @@ function exportPortExcel(){
     })();
 
     renderCompositionBars(items, roiBySym);
+
+    /* Timestamp — stamp "Live · Updated HH:MM" in the mbar-note */
+    (function(){
+      var el = document.getElementById('tr-price-ts');
+      if(!el) return;
+      var now = new Date();
+      var hh = now.getHours().toString().padStart(2,'0');
+      var mm = now.getMinutes().toString().padStart(2,'0');
+      el.textContent = 'Updated ' + hh + ':' + mm;
+      el.style.opacity = '1';
+    })();
   }
 
   /* Fetch fresh prices from Finnhub for given symbol list, return promise of {SYM:price} */

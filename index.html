@@ -505,10 +505,11 @@ table.tr tbody tr{border-bottom:1px solid var(--line2);transition:background .15
 table.tr tbody tr:hover{background:rgba(196,154,42,.03)}
 table.tr td{padding:11px 12px;color:var(--white2);vertical-align:middle}
 table.tr td.tr-ret{font-size:20px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+table.tr td.tr-pnl{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* ── Track Record: sticky Ticker on scroll (tablet+) ── */
 @media(min-width:621px){
-  table.tr{min-width:920px}
+  table.tr{min-width:1020px}
   table.tr th:nth-child(2),table.tr td:nth-child(2){position:sticky;left:0;z-index:2;background:var(--bg)}
   table.tr tbody tr:hover td:nth-child(2){background:rgba(196,154,42,.03)}
 }
@@ -7676,7 +7677,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
 <div class="trwrap">
   <table class="tr" aria-label="Investment track record">
     <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Investment calls track record — entry date, ticker, direction, entry price, target, stop, position size, horizon, status and return</caption>
-    <thead><tr><th scope="col">Date</th><th scope="col">Ticker</th><th scope="col">Direction</th><th scope="col">Entry</th><th scope="col">Target</th><th scope="col">Stop</th><th scope="col">Size</th><th scope="col">Horizon</th><th scope="col">Status</th><th scope="col">Return</th><th style="min-width:82px">Last Price</th><th style="min-width:64px">ROI</th></tr></thead>
+    <thead><tr><th scope="col">Date</th><th scope="col">Ticker</th><th scope="col">Direction</th><th scope="col">Entry</th><th scope="col">Target</th><th scope="col">Stop</th><th scope="col">Size</th><th scope="col">Horizon</th><th scope="col">Status</th><th scope="col">Return</th><th style="min-width:82px">Last Price</th><th style="min-width:64px">ROI</th><th style="min-width:90px">P&amp;L $</th></tr></thead>
     <tbody></tbody>
   </table>
 </div>
@@ -13794,7 +13795,8 @@ function exportPortExcel(){
         `<td data-label="Status"><span class="bdg ${badgeCls}">${badgeTxt}</span></td>`,
         `<td class="tr-ret" data-label="Return"${retStyle}>${retTxt}</td>`,
         `<td class="tr-last" data-label="Last Price">${exitPx}</td>`,
-        `<td class="tr-roi" data-label="ROI">${isClosed?'—':' —'}</td>`
+        `<td class="tr-roi" data-label="ROI">${isClosed?'—':' —'}</td>`,
+        `<td class="tr-pnl" data-label="P&L $">${isClosed?'—':'—'}</td>`
       ].join('');
       // Insert newest first
       tbody.insertBefore(row, tbody.firstChild);
@@ -14701,10 +14703,11 @@ function exportPortExcel(){
       if(isNaN(entry)) return;
       var lastCell = row.querySelector('.tr-last');
       var roiCell  = row.querySelector('.tr-roi');
+      var pnlCell  = row.querySelector('.tr-pnl');
       if(!lastCell && !roiCell) return;
       var sizeCell = Array.from(row.querySelectorAll('td')).find(function(td){ return td.dataset.label==='Size'; });
       var size = sizeCell ? parseFloat((sizeCell.textContent||'').replace('%','').trim()) : NaN;
-      items.push({sym:sym, entry:entry, lastCell:lastCell, roiCell:roiCell, displaySym:txt, size:isNaN(size)?0:size});
+      items.push({sym:sym, entry:entry, lastCell:lastCell, roiCell:roiCell, pnlCell:pnlCell, displaySym:txt, size:isNaN(size)?0:size});
     });
     return items;
   }
@@ -14777,6 +14780,19 @@ function exportPortExcel(){
         item.roiCell.style.fontWeight = '600';
         openRois.push(roi);
         roiBySym[item.sym] = roi;
+        if(item.pnlCell){
+          var aumPaint = parseFloat(((document.getElementById('sim-aum')||{}).value||'10000000').replace(/,/g,''))||10000000;
+          var dollarPnlPaint = aumPaint * (item.size / 100) * (roi / 100);
+          var pSign = dollarPnlPaint >= 0 ? '+' : '-';
+          var pAbs  = Math.abs(dollarPnlPaint);
+          var pStr  = pAbs >= 1e6
+            ? pSign+'$'+(pAbs/1e6).toFixed(2)+'M'
+            : pSign+'$'+Math.round(pAbs).toLocaleString('en-US');
+          item.pnlCell.textContent = pStr;
+          item.pnlCell.style.color = dollarPnlPaint >= 0 ? '#4ade80' : '#f87171';
+          item.pnlCell.style.fontWeight = '600';
+          item.pnlCell.style.fontVariantNumeric = 'tabular-nums';
+        }
       }
     });
     /* Unrealised Return stat card — avg of all live-priced open positions */

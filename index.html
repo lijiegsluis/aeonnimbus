@@ -5245,6 +5245,54 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
   flex-wrap: wrap;
   margin-top: 32px;
 }
+/* ── Anatomy of a call ───────────────────────────── */
+.fw-anatomy{padding:44px 44px 40px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.fw-anat-tag{font-family:var(--FM);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.fw-anat-title{font-family:var(--FD);font-size:clamp(18px,2.2vw,24px);font-weight:700;color:var(--white);line-height:1.25;max-width:640px;margin:0 0 10px;text-wrap:balance}
+.fw-anat-sub{font-family:var(--FS);font-size:13px;color:var(--g2);line-height:1.7;max-width:620px;margin:0 0 28px}
+.fw-anat-list{list-style:none;counter-reset:anat;margin:0;padding:0;border-top:1px solid var(--line2)}
+.fw-anat-list li{counter-increment:anat;display:grid;grid-template-columns:40px 180px 1fr 1fr;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line2)}
+.fw-anat-list li::before{content:counter(anat,decimal-leading-zero);font-family:var(--FM);font-size:10px;color:rgba(200,131,10,.6);letter-spacing:.08em}
+.fw-anat-step{font-family:var(--FM);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--white)}
+.fw-anat-q{font-family:var(--FS);font-size:13px;color:var(--g1,var(--g2));line-height:1.55}
+.fw-anat-ex{font-family:var(--FS);font-size:12px;font-style:italic;color:var(--g2);line-height:1.55;border-left:2px solid rgba(200,131,10,.35);padding-left:10px}
+@media(max-width:900px){.fw-anatomy{padding:32px 20px}.fw-anat-list li{grid-template-columns:32px 1fr;row-gap:6px}.fw-anat-q,.fw-anat-ex{grid-column:2}}
+
+/* ── Research library: disciplines, status, sort ─── */
+.rd-disc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 44px;border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+.rd-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);transition:background .15s}
+.rd-card:hover{background:rgba(200,131,10,.04)}
+.rd-card:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.rd-card.on{background:rgba(200,131,10,.08);box-shadow:inset 0 2px 0 var(--gold)}
+.rd-card.is-empty .rd-card-n{font-family:var(--FM);font-size:11px;font-weight:400;color:var(--g2);padding:6px 0 5px}
+.rd-card-k{font-family:var(--FM);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.rd-card-n{font-family:var(--FD);font-size:22px;font-weight:700;color:var(--white);font-variant-numeric:tabular-nums}
+.rd-card-d{font-family:var(--FS);font-size:12px;color:var(--g2);line-height:1.55}
+.rd-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 44px 0;font-family:var(--FM);font-size:9px;letter-spacing:.06em;color:var(--g2);font-variant-numeric:tabular-nums}
+#rd-status-txt{margin-right:auto}
+.rd-sort-lbl{text-transform:uppercase;letter-spacing:.12em;font-size:8px}
+.rd-sort{background:transparent;border:1px solid var(--rule,rgba(255,255,255,.12));color:var(--ink,#eee);font-family:var(--FM);font-size:10px;padding:5px 8px;border-radius:2px}
+.rd-sort option{background:var(--bg1,#111);color:var(--ink,#eee)}
+@media(max-width:900px){.rd-disc{grid-template-columns:repeat(2,1fr);margin:0 20px}.rd-status{margin:14px 20px 0}}
+@media(max-width:480px){.rd-card-d{display:none}.rd-card{padding:14px 16px}}
+
+/* ── Reader: read time, contents, outcome ─────────── */
+.am-read-lbl{font-family:var(--FM);font-size:9px;letter-spacing:.06em;color:var(--g2)}
+.am-toc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 0 18px;margin:0 0 22px;border-bottom:1px solid var(--line2)}
+.am-toc-lbl{font-family:var(--FM);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+.am-toc button{font-family:var(--FM);font-size:10px;color:var(--g2);background:transparent;border:1px solid var(--line2);border-radius:2px;padding:4px 9px;cursor:pointer;transition:color .15s,border-color .15s}
+.am-toc button:hover,.am-toc button:focus-visible{color:var(--white);border-color:var(--gold);outline:none}
+.am-outcome{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px;padding:10px 14px;border-radius:2px;border:1px solid var(--line2)}
+.am-outcome.is-win{border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.06)}
+.am-outcome.is-loss{border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.06)}
+.am-outcome.is-open{border-color:rgba(200,131,10,.35);background:rgba(200,131,10,.06)}
+.am-oc-k{font-family:var(--FM);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--g2)}
+.am-oc-v{font-family:var(--FM);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.is-win .am-oc-v{color:#4ade80}.is-loss .am-oc-v{color:#f87171}.is-open .am-oc-v{color:var(--gold)}
+.am-oc-m{font-family:var(--FM);font-size:10px;color:var(--g2);font-variant-numeric:tabular-nums}
+.am-oc-link{margin-left:auto;font-family:var(--FM);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:none;border:none;cursor:pointer;padding:0}
+.am-oc-link:hover{text-decoration:underline;text-underline-offset:3px}
+
 /* ── Framework page ──────────────────────────────── */
 .fw-pillars {
   display: grid; grid-template-columns: repeat(2, 1fr);
@@ -7391,11 +7439,11 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
   </div>
   <div class="abt-fw-item">
     <div class="abt-fw-label">Stop discipline</div>
-    <div class="abt-fw-val">Stop-loss pre-committed at the thesis level, not the price level. IREN re-entry stopped at $20.00: the thesis broke, the stop fired. 1 of 15 calls.</div>
+    <div class="abt-fw-val">Stop-loss pre-committed at the thesis level, not the price level. IREN re-entry stopped at $20.00: the thesis broke, the stop fired as published. The only loss among 14 closed calls.</div>
   </div>
   <div class="abt-fw-item">
     <div class="abt-fw-label">Exit rules</div>
-    <div class="abt-fw-val">Target exit when valuation fully discounts the thesis. MRVL closed at $300 — not because the stock stopped moving, but because the mis-pricing was resolved.</div>
+    <div class="abt-fw-val">Target exit when valuation fully discounts the thesis. MRVL closed at $300.06, short of its $350 target, once the price had caught up with the thesis.</div>
   </div>
 </div>
 
@@ -7577,6 +7625,36 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
 <!-- ═══════════════ RESEARCH ════════════════════════ -->
 <div class="pg" id="pg-research">
 <div class="pghd reveal" data-num="02" style="position:relative"><div class="pgtag" data-i18n="research_tag">Published research</div><h2 class="pgtitle">Research <em>Notes</em></h2><p class="pgsub">Equity deep dives · Macro briefs · Geo/market wraps · Central bank analysis</p><a href="https://aeonnimbus.substack.com/feed" target="_blank" class="hv3-rss-link" title="Subscribe via RSS" aria-label="RSS feed" style="position:absolute;top:0;right:0">&#9679; RSS</a></div>
+<div class="rd-disc" id="rd-disc">
+  <button class="rd-card" data-target="equity">
+    <span class="rd-card-k">Equity Deep Dives</span>
+    <span class="rd-card-n" data-count="equity">—</span>
+    <span class="rd-card-d">Single-stock theses with entry, target, stop and size, published before the outcome.</span>
+  </button>
+  <button class="rd-card" data-target="macro">
+    <span class="rd-card-k">Macro Briefs</span>
+    <span class="rd-card-n" data-count="macro">—</span>
+    <span class="rd-card-d">Regime calls, yield curve, inflation and cross-asset positioning.</span>
+  </button>
+  <button class="rd-card" data-target="geo / markets">
+    <span class="rd-card-k">Geo / Markets</span>
+    <span class="rd-card-n" data-count="geo / markets">—</span>
+    <span class="rd-card-d">How political shocks and power shifts reprice markets.</span>
+  </button>
+  <button class="rd-card" data-target="central bank">
+    <span class="rd-card-k">Central Bank</span>
+    <span class="rd-card-n" data-count="central bank">—</span>
+    <span class="rd-card-d">Rate decisions, minutes and policy-path reads, on the day.</span>
+  </button>
+</div>
+<div class="rd-status"><span id="rd-status-txt">Loading the research library…</span>
+  <label class="rd-sort-lbl" for="rd-sort">Sort</label>
+  <select id="rd-sort" class="rd-sort">
+    <option value="new">Newest first</option>
+    <option value="old">Oldest first</option>
+    <option value="az">Title A–Z</option>
+  </select>
+</div>
 <div class="fbar">
   <button class="fb on" data-f="all" data-i18n="fb_all">All</button><button class="fb" data-f="equity" data-i18n="fb_equity">Equity</button><button class="fb" data-f="macro" data-i18n="fb_macro">Macro</button><button class="fb" data-f="geo / markets" data-i18n="fb_geo">Geo / Markets</button><button class="fb" data-f="central bank" data-i18n="fb_cb">Central Bank</button>
   <input id="rl-search" type="search" placeholder="Search title or ticker…" aria-label="Search research" style="margin-left:auto;min-width:180px;background:transparent;border:1px solid var(--rule,rgba(255,255,255,.12));color:var(--ink,#eee);font-family:var(--FM);font-size:10px;padding:6px 10px;border-radius:2px">
@@ -7635,7 +7713,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
     <div class="fw-pillar-body">
       <p>A formal call begins only when there is a quantifiable structural mis-pricing: a gap between what consensus expects and what the data shows, with a named catalyst that will close it on a defined timeline.</p>
       <p>Narratives, momentum, and sentiment are disqualified. The question is always: what does the market think will happen, what do I think will happen, and why is there a difference the market has not yet priced?</p>
-      <p class="fw-ex">Example — Oracle (Apr 2026): Consensus modelled mid-single-digit cloud growth. Backlog data implied a 2–3× revenue inflection over 18 months. The mis-pricing was quantifiable. The catalyst (backlog converting to revenue) was timed.</p>
+      <p class="fw-ex">Example — Oracle (Apr 2026): $553B of contracted backlog against a $413B market cap, while the street's FY27 numbers were still built for a legacy database company. The gap was quantifiable, and the catalyst (backlog converting to reported revenue over FY27–FY29) had a timeline.</p>
     </div>
   </div>
   <div class="fw-pillar">
@@ -7643,7 +7721,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
     <div class="fw-pillar-title">Entry &amp; Sizing</div>
     <div class="fw-pillar-body">
       <p>Entry price, stop-loss level, and position size are fixed before the trade is entered. No subsequent adjustments are made to the size after entry unless the thesis changes materially.</p>
-      <p>Position sizing is conviction-weighted and regime-dependent. A high-conviction, high-asymmetry thesis in a constructive macro regime earns a larger allocation. Single-position maximum: 15% of portfolio (demonstrated by NVDA, MU). No position that cannot be fully lost without damaging the overall record.</p>
+      <p>Position sizing is conviction-weighted and regime-dependent. A high-conviction, high-asymmetry thesis in a constructive macro regime earns a larger allocation. Single-position maximum: 15% of portfolio (NVDA, Nov 2026). No position that cannot be fully lost without damaging the overall record.</p>
       <p class="fw-ex">The stop-loss is not set as a percentage below entry — it is set at the level where the thesis breaks. If the reason for owning the position is gone, the position is gone.</p>
     </div>
   </div>
@@ -7653,7 +7731,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
     <div class="fw-pillar-body">
       <p>The stop-loss is pre-committed and non-negotiable. It represents the thesis invalidation level — the price at which the original argument no longer holds. It is published with the initial call. It fires without discretion.</p>
       <p>A stop-out is not a failure of the process — it is the process working. The job of a stop is to preserve capital for the next high-conviction opportunity.</p>
-      <p class="fw-ex">IREN re-entry (Jul–Nov 2026): Stopped at $20.00 for a blended −46.2% loss. The AI data-centre power thesis broke on deteriorating unit economics and rising capital costs. The stop fired at the thesis break level, not at an arbitrary percentage. 1 of 15 calls.</p>
+      <p class="fw-ex">IREN re-entry (Jul–Nov 2026): Stopped at $20.00 for a blended −46.2% loss. The stop was set when the re-entry was published, and it fired at that level with no discretion. The only loss among 14 closed calls.</p>
     </div>
   </div>
   <div class="fw-pillar">
@@ -7662,10 +7740,28 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
     <div class="fw-pillar-body">
       <p>Positions are closed when the original thesis is fully discounted by the market — when the mis-pricing that justified the entry no longer exists. This may happen before the target price if the market re-rates faster than expected.</p>
       <p>Target prices are valuation-anchored, not momentum-based. The position is closed when price converges to the fundamental value implied by the original thesis — not because the stock has had a good run.</p>
-      <p class="fw-ex">MRVL (Apr–Jul 2026): Published at $62.14, closed at $300. The thesis was AI-driven data centre silicon demand pulling forward revenue that consensus had modelled three years out. At $300, the mis-pricing was resolved. Position closed on valuation grounds.</p>
+      <p class="fw-ex">MRVL (Jul–Oct 2026): Re-entered at $227.13 against a $350 target and closed at $300.06 on 6 Oct for +32.1% on that lot. The position was closed short of target on valuation grounds, once the price had caught up with the thesis.</p>
     </div>
   </div>
 </div>
+
+<!-- Anatomy of a call -->
+<section class="fw-anatomy" aria-labelledby="fw-anat-h">
+  <div class="fw-anat-head">
+    <div class="fw-anat-tag">Anatomy of a Call</div>
+    <h3 class="fw-anat-title" id="fw-anat-h">Every equity note answers the same seven questions, in the same order.</h3>
+    <p class="fw-anat-sub">A fixed template makes each call comparable to the last one, and makes it obvious when a thesis is missing a piece. The Oracle note from April 2026 is the worked example.</p>
+  </div>
+  <ol class="fw-anat-list">
+    <li><span class="fw-anat-step">Research question</span><span class="fw-anat-q">What specific thing is the market getting wrong?</span><span class="fw-anat-ex">Is a contracted backlog larger than the company's own market cap in the street's numbers?</span></li>
+    <li><span class="fw-anat-step">Consensus view</span><span class="fw-anat-q">What is priced in today, in numbers?</span><span class="fw-anat-ex">FY27 consensus built for a legacy database company; stock 58% below its Sep 2025 peak.</span></li>
+    <li><span class="fw-anat-step">Variant view</span><span class="fw-anat-q">Where does the evidence diverge from consensus, and by how much?</span><span class="fw-anat-ex">$553B of contracted backlog against a $413B market cap.</span></li>
+    <li><span class="fw-anat-step">Catalyst &amp; timing</span><span class="fw-anat-q">What event forces the market to reprice, and when?</span><span class="fw-anat-ex">Backlog converting to reported cloud revenue over FY27–FY29.</span></li>
+    <li><span class="fw-anat-step">Valuation &amp; target</span><span class="fw-anat-q">What is it worth if the thesis is right?</span><span class="fw-anat-ex">Target $242, cross-checked with a reverse DCF and a three-scenario table.</span></li>
+    <li><span class="fw-anat-step">Invalidation</span><span class="fw-anat-q">What price or fact proves the thesis wrong?</span><span class="fw-anat-ex">Stop $118, published with the call, 21% below the publish price.</span></li>
+    <li><span class="fw-anat-step">Size &amp; portfolio fit</span><span class="fw-anat-q">How much, given conviction, correlation with the open book and regime?</span><span class="fw-anat-ex">10% at $143.36. Closed at $249.88, +74.3%.</span></li>
+  </ol>
+</section>
 
 <!-- Process guarantee bar -->
 <div class="fw-guarantee">
@@ -8027,7 +8123,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
     <div style="font-family:var(--FM);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Risk Management</div>
     <p style="font-family:var(--FS);font-size:12.5px;color:var(--g2);line-height:1.75;margin:0 0 12px">Stop-losses are pre-committed at the thesis level, not the price level. The stop is set before entering a position and represents the point at which the original thesis is invalidated — not simply a percentage below entry.</p>
     <p style="font-family:var(--FS);font-size:12.5px;color:var(--g2);line-height:1.75;margin:0 0 12px">Maximum single position: 15% of portfolio. Position sizing is conviction-weighted and regime-dependent — not fixed fractional.</p>
-    <p style="font-family:var(--FS);font-size:12px;color:var(--g2);line-height:1.7;margin:0;border-left:2px solid rgba(200,131,10,.4);padding-left:12px">&#9888;&nbsp;One stop-out on the record: IREN re-entry (Jul–Nov 2026) stopped at $20.00 for a blended −46.2% loss. The AI power thesis broke on deteriorating economics; the stop fired as designed. 13 of 14 closed positions were profitable.</p>
+    <p style="font-family:var(--FS);font-size:12px;color:var(--g2);line-height:1.7;margin:0;border-left:2px solid rgba(200,131,10,.4);padding-left:12px">&#9888;&nbsp;One stop-out on the record: IREN re-entry (Jul–Nov 2026) stopped at $20.00 for a blended −46.2% loss. The stop was published with the re-entry and fired at that level, as designed. 13 of 14 closed positions were profitable.</p>
   </div>
 </div>
 <style>@media(max-width:680px){#tr-methodology{grid-template-columns:1fr!important}#tr-methodology>div:first-child{border-right:none!important;border-bottom:1px solid var(--line2)}}</style>
@@ -14372,6 +14468,8 @@ function exportPortExcel(){
 
       const row = document.createElement('tr');
       row.dataset.cat = cat.filter;
+      row.dataset.ts = isNaN(date) ? 0 : date.getTime();
+      row.dataset.title = (item.title||'').toLowerCase();
       row.onclick = ()=>openArticleModal(item);
 
       row.innerHTML = `
@@ -14427,11 +14525,70 @@ function exportPortExcel(){
       if(bodyEl){
         bodyEl.innerHTML=item.content||item.description||'<p>No content available.</p>';
         bodyEl.innerHTML=bodyEl.innerHTML.replace(/\[CALL[^\]]*\]/gi,'');
+        const words=(bodyEl.textContent||'').trim().split(/\s+/).filter(Boolean).length;
+        const readEl=modal.querySelector('.am-read-lbl');
+        if(readEl) readEl.textContent=words>40 ? Math.max(1,Math.round(words/220))+' min read · '+words.toLocaleString('en-GB')+' words' : '';
+        let heads=[...bodyEl.querySelectorAll('h2,h3')];
+        if(heads.length<3){
+          heads=[...bodyEl.querySelectorAll('p > strong:only-child, p > b:only-child')]
+            .map(s=>s.parentElement)
+            .filter(p=>{ const t=p.textContent.trim(); return t.length>2 && t.length<70 && t===p.firstElementChild.textContent.trim(); });
+        }
+        heads=heads.slice(0,14);
+        if(heads.length>=3){
+          const toc=document.createElement('div');
+          toc.className='am-toc';
+          toc.setAttribute('role','navigation');
+          toc.setAttribute('aria-label','In this note');
+          const lbl=document.createElement('span');
+          lbl.className='am-toc-lbl';
+          lbl.textContent='In this note';
+          toc.appendChild(lbl);
+          heads.forEach(h=>{
+            const b=document.createElement('button');
+            b.type='button';
+            b.textContent=h.textContent.trim();
+            b.addEventListener('click',()=>h.scrollIntoView({behavior:'smooth',block:'start'}));
+            toc.appendChild(b);
+          });
+          bodyEl.prepend(toc);
+        }
         buildAccordions(bodyEl);
         bodyEl.scrollTop=0;
       }
+      renderOutcome(item, call);
       modal.classList.add('open');
       document.body.style.overflow='hidden';
+    }
+    function renderOutcome(item, parsed){
+      const el=document.getElementById('am-outcome');
+      if(!el) return;
+      const link=(item.link||'').split('?')[0];
+      const isEquity=detectCat(item).cls==='ce';
+      let k=Object.values(KNOWN_CALLS).find(v=>v.link && link && link.indexOf(v.link)===0)
+        || (isEquity ? knownCallFromTitle(item.title) : null);
+      if(!k && parsed && parsed.ticker){
+        const tk=parsed.ticker.toUpperCase();
+        k=Object.values(KNOWN_CALLS).find(v=>v.ticker===tk && v.link);
+      }
+      if(!k){ el.hidden=true; el.innerHTML=''; return; }
+      const fmtD=s=>new Date(s).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+      if(k.exitPrice){
+        const ret=k.return || (((parseFloat(k.exitPrice)-parseFloat(k.entry))/parseFloat(k.entry)*100>=0?'+':'')+((parseFloat(k.exitPrice)-parseFloat(k.entry))/parseFloat(k.entry)*100).toFixed(1)+'%');
+        const win=!String(ret).startsWith('-');
+        const days=k.exitDate&&k.pubDate ? Math.round((new Date(k.exitDate)-new Date(k.pubDate))/86400000) : null;
+        el.className='am-outcome '+(win?'is-win':'is-loss');
+        el.innerHTML='<span class="am-oc-k">Outcome</span><span class="am-oc-v">'+(win?'Closed · won ':'Closed · stopped ')+ret+'</span>'
+          +'<span class="am-oc-m">'+k.ticker+' exit $'+Number(k.exitPrice).toFixed(2)+(k.exitDate?' on '+fmtD(k.exitDate):'')+(days!==null?' · held '+days+'d':'')+'</span>'
+          +'<button type="button" class="am-oc-link">See on the track record →</button>';
+      } else {
+        el.className='am-outcome is-open';
+        el.innerHTML='<span class="am-oc-k">Outcome</span><span class="am-oc-v">Open position</span>'
+          +'<span class="am-oc-m">'+k.ticker+' · published '+fmtD(k.pubDate)+' at $'+Number(k.entry).toFixed(2)+'</span>'
+          +'<button type="button" class="am-oc-link">Live P&amp;L on the track record →</button>';
+      }
+      el.querySelector('.am-oc-link').onclick=()=>{ closeArticleModal(); sp('track'); };
+      el.hidden=false;
     }
     function closeArticleModal(){
       const m=document.getElementById('article-modal');
@@ -14485,6 +14642,51 @@ function exportPortExcel(){
       const s = document.getElementById('rl-search');
       if(s) s.addEventListener('input', ()=>{ q = s.value.trim().toLowerCase(); apply(); });
       window._rlApplyFilters = apply;
+
+      document.querySelectorAll('.rd-card').forEach(card=>{
+        card.addEventListener('click',()=>{
+          const t = card.dataset.target;
+          const btn = document.querySelector('.fb[data-f="'+t+'"]');
+          const already = card.classList.contains('on');
+          const next = already ? document.querySelector('.fb[data-f="all"]') : btn;
+          if(next) next.click();
+        });
+      });
+      document.querySelectorAll('.fb').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          document.querySelectorAll('.rd-card').forEach(c=>c.classList.toggle('on', c.dataset.target===btn.dataset.f));
+        });
+      });
+      const sortSel = document.getElementById('rd-sort');
+      if(sortSel) sortSel.addEventListener('change', sortRows);
+    }
+    function sortRows(){
+      const tbody = document.getElementById('rl-body');
+      const sel = document.getElementById('rd-sort');
+      if(!tbody || !sel) return;
+      const mode = sel.value;
+      const rows = [...tbody.querySelectorAll('tr[data-ts]')];
+      rows.sort((a,b)=>{
+        if(mode==='az') return a.dataset.title.localeCompare(b.dataset.title);
+        const d = Number(a.dataset.ts) - Number(b.dataset.ts);
+        return mode==='old' ? d : -d;
+      });
+      rows.forEach(r=>tbody.appendChild(r));
+    }
+    function updateLibraryStats(items){
+      const counts = {equity:0, macro:0, 'geo / markets':0, 'central bank':0};
+      items.forEach(it=>{ const f = detectCat(it).filter; if(f in counts) counts[f]++; });
+      document.querySelectorAll('.rd-card-n').forEach(el=>{
+        const n = counts[el.dataset.count]||0;
+        el.textContent = n ? n + (n===1 ? ' note' : ' notes') : 'None in feed';
+        el.closest('.rd-card').classList.toggle('is-empty', !n);
+      });
+      const txt = document.getElementById('rd-status-txt');
+      if(!txt) return;
+      const dates = items.map(it=>new Date(it.pubDate)).filter(d=>!isNaN(d)).sort((a,b)=>a-b);
+      const fmtD = d=>d.toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+      const span = dates.length ? ' · ' + fmtD(dates[0]) + ' – ' + fmtD(dates[dates.length-1]) : '';
+      txt.textContent = 'Latest ' + items.length + ' notes from Substack' + span + ' · full archive on Substack';
     }
     wireFilters();
 
@@ -14534,6 +14736,8 @@ function exportPortExcel(){
         const call = parseCallBlock(item.content||item.description||'');
         if(call && call.ticker) injectCallRow(item, call);
       });
+      updateLibraryStats(items);
+      sortRows();
       const activeBtn = document.querySelector('.fb.on');
       if(activeBtn && activeBtn.textContent.trim().toLowerCase()!=='all')
         activeBtn.click();
@@ -16176,6 +16380,7 @@ function drawFundDD(){
           <div class="am-meta">
             <span class="pchip ce am-chip">Equity</span>
             <span class="am-date-lbl">—</span>
+            <span class="am-read-lbl"></span>
           </div>
           <div class="am-title">—</div>
           <div class="am-deck"></div>
@@ -16194,6 +16399,7 @@ function drawFundDD(){
           <div class="am-call-item"><span class="am-call-lbl">Horizon</span><span class="am-call-val" id="am-ch">—</span></div>
         </div>
       </div>
+      <div class="am-outcome" id="am-outcome" hidden></div>
     </div>
     <div class="am-body" id="am-body-content"></div>
   </div>

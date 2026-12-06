@@ -8050,7 +8050,7 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
       <div style="color:rgba(200,131,10,.6);font-family:var(--FM);font-size:18px;font-weight:300;align-self:center">=</div>
       <div>
         <div style="font-family:var(--FM);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:5px">Total P&amp;L</div>
-        <span id="upnl-total-lbl" style="font-family:var(--FM);font-size:26px;font-weight:700;letter-spacing:-.02em">—</span>
+        <span id="upnl-total-lbl" style="font-family:var(--FM);font-size:26px;font-weight:700;letter-spacing:-.02em">—</span><span id="upnl-total-pct" style="font-family:var(--FM);font-size:14px;font-weight:700;margin-left:8px;font-variant-numeric:tabular-nums"></span>
       </div>
     </div>
     <div id="upnl-wret-wrap" style="text-align:right;display:none">
@@ -8058,6 +8058,8 @@ html.light .method-section::before { background: rgba(250,248,244,.91); }
       <div id="upnl-wret" style="font-family:var(--FM);font-size:22px;font-weight:700;letter-spacing:-.01em">—</div>
       <div style="font-family:var(--FM);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:10px;margin-bottom:4px">Total P&amp;L · all positions</div>
       <div id="upnl-total-mini" style="font-family:var(--FM);font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--gold)">—</div>
+      <div style="font-family:var(--FM);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:10px;margin-bottom:4px">Total P&amp;L · % of AUM</div>
+      <div id="upnl-total-pct-mini" style="font-family:var(--FM);font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--gold);font-variant-numeric:tabular-nums">—</div>
     </div>
   </div>
   <div id="upnl-breakdown" style="padding:16px 24px;display:none;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;border-top:1px solid var(--line2);background:var(--bg1)"></div>
@@ -15576,18 +15578,30 @@ function exportPortExcel(){
     var uEl  = document.getElementById('upnl-open-lbl');
     var tEl  = document.getElementById('upnl-total-lbl');
     var tmEl = document.getElementById('upnl-total-mini');
+    function setPct(total){
+      var aum = parseFloat(((document.getElementById('sim-aum')||{}).value||'10000000').replace(/,/g,''))||10000000;
+      var pct = total / aum * 100;
+      var str = (pct >= 0 ? '+' : '−') + Math.abs(pct).toFixed(1) + '%';
+      var col = pct >= 0 ? 'var(--gold)' : '#f87171';
+      ['upnl-total-pct','upnl-total-pct-mini'].forEach(function(id){
+        var e = document.getElementById(id);
+        if(e){ e.textContent = str; e.style.color = col; }
+      });
+    }
     if(cEl){ cEl.textContent = cFmt.str; cEl.style.color = cFmt.pos ? '#4ade80' : '#f87171'; }
     if(!unrealReady){
       /* Finnhub not yet responded — leave unrealized + total as placeholder */
       if(uEl){ uEl.textContent = '—'; uEl.style.color = ''; }
       if(tEl){ tEl.textContent = cFmt.str; tEl.style.color = cFmt.pos ? 'var(--gold)' : '#f87171'; }
       if(tmEl){ tmEl.textContent = cFmt.str; tmEl.style.color = cFmt.pos ? 'var(--gold)' : '#f87171'; }
+      setPct(closed);
     } else {
       var uFmt = fmt(unreal);
       var tFmt = fmt(closed + unreal);
       if(uEl){ uEl.textContent = uFmt.str; uEl.style.color = uFmt.pos ? '#4ade80' : '#f87171'; }
       if(tEl){ tEl.textContent = tFmt.str; tEl.style.color = tFmt.pos ? 'var(--gold)' : '#f87171'; }
       if(tmEl){ tmEl.textContent = tFmt.str; tmEl.style.color = tFmt.pos ? 'var(--gold)' : '#f87171'; }
+      setPct(closed + unreal);
     }
   };
   /* Paint realized P&L immediately — no need to wait for Finnhub */

@@ -7312,7 +7312,7 @@ table.tr[data-view="open"] tbody tr[data-status="closed"],table.tr[data-view="cl
 <!-- ═══════════════ TRACK RECORD ════════════════════ -->
 <div class="pg" id="pg-track">
 <div class="pghd reveal" style="padding-top:28px;padding-bottom:20px">
-  <div class="pgtag" data-i18n="track_tag">Audited performance</div>
+  <div class="pgtag" data-i18n="track_tag">Public, timestamped record</div>
   <h2 class="pgtitle" style="margin-bottom:8px">Track <em>Record</em></h2>
   <p class="pgsub" data-i18n="track_sub" style="margin-bottom:12px">Every call published publicly before the outcome is known. Losses included. Never deleted.</p>
   <div style="display:inline-flex;gap:10px;flex-wrap:wrap">
@@ -7384,7 +7384,7 @@ table.tr[data-view="open"] tbody tr[data-status="closed"],table.tr[data-view="cl
     <div class="tr-mb-sub">Avg. per closed call vs S&amp;P over the same holding period · S&amp;P since first call: <span id="tr-spx-ret">—</span></div>
   </div>
 </div>
-<div class="tr-mbar-note">Live prices · alpha = call return − S&amp;P 500 return between each call's publish and exit dates · <a href="#tr-methodology" style="color:inherit;text-decoration:underline;text-underline-offset:2px">methodology ↓</a><span id="tr-price-ts" style="margin-left:12px;opacity:0;transition:opacity .4s;color:var(--gold);letter-spacing:.04em"></span></div>
+<div class="tr-mbar-note">Live prices · price returns, dividends excluded · alpha = call return − S&amp;P 500 return between each call's publish and exit dates · self-reported from dated Substack posts, not independently audited · <a href="#tr-methodology" style="color:inherit;text-decoration:underline;text-underline-offset:2px">methodology ↓</a><span id="tr-price-ts" style="margin-left:12px;opacity:0;transition:opacity .4s;color:var(--gold);letter-spacing:.04em"></span></div>
 <!-- hidden element keeps tr-openret wired for JS -->
 <span id="tr-openret" style="display:none"></span>
 <div id="tr-sparkline-wrap" style="display:none">
@@ -11442,7 +11442,7 @@ var I18N={
     hcard_05_desc:'DCF, Black-Scholes, Kelly sizing, Monte Carlo, portfolio construction, and factor correlation — live in-browser.',
     hcard_05_cta:'Open toolkit →',
     research_tag:'Published research',
-    track_tag:'Audited performance',track_sub:'Every call published publicly before outcome is known. Losses included. Never deleted.',
+    track_tag:'Public, timestamped record',track_sub:'Every call published publicly before outcome is known. Losses included. Never deleted.',
     tools_tag:'Built & open-sourced by Aeon Nimbus',tools_sub:'Six analyst tools — Black-Scholes to DCF to portfolio construction — built from scratch by Aeon Nimbus, open-sourced on GitHub, and free to use in the browser.',
     strats_tag:'Proprietary · Not Open-Sourced',strats_sub:'Sixteen proprietary systematic strategies across equities, FX, commodities and equity indices — built to trade, not open-sourced. Full methodology available to qualified allocators on request.',
     port_tag:'Portfolio & Products',port_sub:'Three vehicles for research, capital allocation and quantitative tooling.',
@@ -11471,7 +11471,7 @@ var I18N={
     hcard_05_desc:'DCF, Black-Scholes, Kelly, Monte Carlo, construcción de carteras y correlación de factores — en el navegador.',
     hcard_05_cta:'Abrir toolkit →',
     research_tag:'Investigación publicada',
-    track_tag:'Desempeño auditado',track_sub:'Cada operación publicada antes del resultado. Pérdidas incluidas. Nunca eliminadas.',
+    track_tag:'Historial público y fechado',track_sub:'Cada operación publicada antes del resultado. Pérdidas incluidas. Nunca eliminadas.',
     tools_tag:'Kit de herramientas interactivo',tools_sub:'Cada herramienta que un gestor o analista necesita — gratis, en el navegador.',
     strats_tag:'Investigación Sistemática Propia',strats_sub:'Dieciséis estrategias plenamente sistemáticas en renta variable, FX, materias primas e índices.',
     port_tag:'Portafolio y Productos',port_sub:'Tres vehículos para investigación, asignación de capital y herramientas cuantitativas.',
@@ -11500,7 +11500,7 @@ var I18N={
     hcard_05_desc:'DCF, Black-Scholes, Kelly, Monte Carlo, construction de portefeuille — directement dans le navigateur.',
     hcard_05_cta:'Ouvrir le toolkit →',
     research_tag:'Recherche publiée',
-    track_tag:'Performance auditée',track_sub:'Chaque position publiée avant le résultat. Pertes incluses. Jamais supprimées.',
+    track_tag:'Historique public et horodaté',track_sub:'Chaque position publiée avant le résultat. Pertes incluses. Jamais supprimées.',
     tools_tag:'Boîte à outils interactive',tools_sub:"Chaque outil qu'un gérant ou analyste utilise — gratuit, dans le navigateur.",
     strats_tag:'Recherche Systématique Propriétaire',strats_sub:"Seize stratégies entièrement systématiques sur actions, FX, matières premières et indices.",
     port_tag:'Portefeuille & Produits',port_sub:"Trois véhicules pour la recherche, l'allocation de capital et les outils quantitatifs.",
@@ -11529,7 +11529,7 @@ var I18N={
     hcard_05_desc:'DCF, Black-Scholes, Kelly, Monte Carlo, Portfoliokonstruktion und Faktorkorrelation — direkt im Browser.',
     hcard_05_cta:'Toolkit öffnen →',
     research_tag:'Veröffentlichte Forschung',
-    track_tag:'Geprüfte Performance',track_sub:'Jede Position vor dem Ergebnis veröffentlicht. Verluste inbegriffen. Nie gelöscht.',
+    track_tag:'Öffentliche, datierte Bilanz',track_sub:'Jede Position vor dem Ergebnis veröffentlicht. Verluste inbegriffen. Nie gelöscht.',
     tools_tag:'Interaktives Analysten-Toolkit',tools_sub:'Jedes Tool, das ein PM oder Analysten-Desk braucht — live, kostenlos, offen für alle.',
     strats_tag:'Proprietäre systematische Forschung',strats_sub:'Sechzehn vollsystematische Strategien für Aktien, FX, Rohstoffe und Indizes.',
     port_tag:'Portfolio & Produkte',port_sub:'Drei Vehikel für Research, Kapitalallokation und quantitative Tools.',
@@ -11558,7 +11558,7 @@ var I18N={
     hcard_05_desc:'DCF, Black-Scholes, Kelly, Monte Carlo, costruzione di portafoglio e correlazione fattoriale — nel browser.',
     hcard_05_cta:'Apri toolkit →',
     research_tag:'Ricerca pubblicata',
-    track_tag:'Performance verificata',track_sub:'Ogni posizione pubblicata prima del risultato. Perdite incluse. Mai cancellate.',
+    track_tag:'Track record pubblico e datato',track_sub:'Ogni posizione pubblicata prima del risultato. Perdite incluse. Mai cancellate.',
     tools_tag:'Toolkit interattivo per analisti',tools_sub:'Ogni strumento che un PM o analista si aspetta — live, gratuito, aperto a tutti.',
     strats_tag:'Ricerca Sistematica Proprietaria',strats_sub:'Sedici strategie pienamente sistematiche su azioni, FX, materie prime e indici.',
     port_tag:'Portafoglio & Prodotti',port_sub:'Tre veicoli per ricerca, allocazione di capitale e strumenti quantitativi.',
@@ -11587,7 +11587,7 @@ var I18N={
     hcard_05_desc:'DCF、Black-Scholes、Kelly公式、蒙特卡洛、投资组合构建及因子相关性——浏览器内实时运行。',
     hcard_05_cta:'打开工具箱 →',
     research_tag:'已发布研究',
-    track_tag:'经审计的业绩',track_sub:'每笔交易在结果公布前公开发布，包括亏损，从不删除。',
+    track_tag:'公开且带时间戳的记录',track_sub:'每笔交易在结果公布前公开发布，包括亏损，从不删除。',
     tools_tag:'交互式分析工具包',tools_sub:'基金经理和分析师所需的每项工具——实时、免费、向所有人开放。',
     strats_tag:'专有系统化研究',strats_sub:'十六个全系统化策略，涵盖股票、外汇、大宗商品和股指。',
     port_tag:'投资组合与产品',port_sub:'三大载体：研究、资本配置和量化工具。',

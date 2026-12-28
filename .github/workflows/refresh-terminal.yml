@@ -1,0 +1,52 @@
+name: Refresh terminal
+
+on:
+  schedule:
+    # After the other two snapshots: US close, plus morning and midday
+    - cron: '11 22 * * 1-5'
+    - cron: '11 7,17 * * *'
+  workflow_dispatch:
+  # Dry run on PRs that touch the pipeline: build and print, never commit
+  pull_request:
+    paths:
+      - '.github/scripts/refresh_terminal.py'
+      - '.github/workflows/refresh-terminal.yml'
+      - 'terminal/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-terminal
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --quiet yfinance requests
+
+      - name: Collect prices, figures, releases and headlines
+        run: python .github/scripts/refresh_terminal.py
+
+      - name: Build terminal/index.html
+        run: node terminal/build.js
+
+      - name: Commit if changed
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add terminal/index.html terminal/terminal-data.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: refresh terminal snapshot"
+          git pull --rebase --autostash origin main
+          git push

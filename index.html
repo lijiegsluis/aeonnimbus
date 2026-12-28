@@ -20242,5 +20242,12 @@ document.addEventListener('DOMContentLoaded',function(){
   update();
 })();
 </script>
+<script>
+/* Deep links: /#track, /#research … open that page (used by /products/) */
+(function(){
+  function open(){ var id=location.hash.slice(1); if(/^[a-z]+$/.test(id)&&document.getElementById('pg-'+id)) sp(id); }
+  window.addEventListener('hashchange',open); open();
+})();
+</script>
 </body>
 </html>

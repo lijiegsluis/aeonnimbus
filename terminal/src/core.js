@@ -15,7 +15,7 @@ const CO={ // name, exchange, country, sector, sub-industry, type
  ADEA:['Adeia','NASDAQ','United States','Technology','IP licensing','Special situations'],ASTS:['AST SpaceMobile','NASDAQ','United States','Communications','Satellite broadband','Special situations']};
 const NUTHESIS='The most efficient large digital bank in Latin America, priced as a regional fintech. The gap closes as the Brazil model scales to Mexico.';
 const NFLXTHESIS='Bought near its 52-week low, after a broker downgrade had taken the shares down about 26% this year. The target sits 39% above entry.';
-const ORCLTHESIS='Demand is intact, with a contracted backlog of $664 billion. The market is pricing the cash burn and the debt, not the demand.';
+const ORCLTHESIS='Demand is intact, with a contracted backlog of $638 billion. The market is pricing the cash burn and the debt, not the demand.';
 /* Stop changes while a position was open, from the site history and letters */
 const STOPS=[['2026-07-19','IREN',32,28.91,'Re-set when the second lot was added.'],['2026-10-17','IREN',28.91,20,'Lowered while the position was open. It fired at $20.00 on 20 November.'],
  ['2026-07-17','MRVL',176,159.42,'Re-set when the second lot was added.'],['2026-07-17','ORCL',113.60,102.50,'Re-set when the second lot was added.'],['2026-07-24','ORCL',102.50,96,'Re-set when the third lot was added.'],

@@ -2,6 +2,8 @@
 const CONFIG={
   gate:true,                              // false = every tab open to everyone
   hidden:['NFLX','NU'],                   // shown as "?" until the reader logs in; [] = none
+  kept:['ORCL','NVDA'],                   // closed past their stop, and you decided to keep them open
+  drafts:true,                            // "Draft" label on the written research; false once you have reviewed it
   substack:'https://aeonnimbus.substack.com',site:'https://aeonnimbus.com',linkedin:'https://www.linkedin.com/in/lijieguo-es/',
   book:{aum:1e7,date:'30 Nov 2026',themeCap:40,maxSize:15},
   weeklyFrom:'2027-01-03',                // first Sunday note

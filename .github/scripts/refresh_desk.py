@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build terminal/terminal-data.json: prices, sectors, fundamentals, earnings dates,
-press releases and headlines for the Aeon Nimbus Terminal.
+"""Build desk/desk-data.json: prices, sectors, fundamentals, earnings dates,
+press releases and headlines for the Aeon Nimbus Research Desk.
 
 Every block is optional: if a source fails, the previous snapshot's block is kept
 and the failure is printed, so one broken feed never empties the page."""
@@ -13,7 +13,7 @@ from pathlib import Path
 import requests
 import yfinance as yf
 
-OUT = Path(__file__).resolve().parents[2] / "terminal" / "terminal-data.json"
+OUT = Path(__file__).resolve().parents[2] / "desk" / "desk-data.json"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; feed-reader/1.0)"}
 
 COVERED = "ORCL NVDA AVGO MU MELI NFLX NU MRVL SNDK FN IREN IBM RDDT LMND ADEA ASTS".split()

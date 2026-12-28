@@ -1,4 +1,4 @@
-name: Refresh terminal
+name: Refresh desk
 
 on:
   schedule:
@@ -9,15 +9,15 @@ on:
   # Dry run on PRs that touch the pipeline: build and print, never commit
   pull_request:
     paths:
-      - '.github/scripts/refresh_terminal.py'
-      - '.github/workflows/refresh-terminal.yml'
-      - 'terminal/**'
+      - '.github/scripts/refresh_desk.py'
+      - '.github/workflows/refresh-desk.yml'
+      - 'desk/**'
 
 permissions:
   contents: write
 
 concurrency:
-  group: refresh-terminal
+  group: refresh-desk
   cancel-in-progress: false
 
 jobs:
@@ -35,18 +35,18 @@ jobs:
         run: pip install --quiet yfinance requests
 
       - name: Collect prices, figures, releases and headlines
-        run: python .github/scripts/refresh_terminal.py
+        run: python .github/scripts/refresh_desk.py
 
-      - name: Build terminal/index.html
-        run: node terminal/build.js
+      - name: Build desk/index.html
+        run: node desk/build.js
 
       - name: Commit if changed
         if: github.event_name != 'pull_request'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add terminal/index.html terminal/terminal-data.json
+          git add desk/index.html desk/desk-data.json
           git diff --cached --quiet && exit 0
-          git commit -m "chore: refresh terminal snapshot"
+          git commit -m "chore: refresh desk snapshot"
           git pull --rebase --autostash origin main
           git push

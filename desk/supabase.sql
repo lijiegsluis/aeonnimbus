@@ -1,4 +1,4 @@
--- Aeon Nimbus Terminal: run once in Supabase > SQL Editor.
+-- Aeon Nimbus Research Desk: run once in Supabase > SQL Editor.
 -- Row level security decides who can do what; the public "anon" key alone can only read.
 
 create table public.admins (user_id uuid primary key references auth.users on delete cascade);

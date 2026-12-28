@@ -42,7 +42,7 @@ const CLOUD=(()=>{const{url,key}=CONFIG.supabase,on=!!(url&&key);let ses=store.g
  return{on,get admin(){return!on||admin},get id(){return ses?.id},
   async start(){if(!on)return;if(!ses&&S.member){S.member=null;store.set('member',null);render(1)}tryIt(async()=>{(await call('/rest/v1/content?select=key,value')).forEach(r=>EDIT.map[r.key]=r.value);if(ses)await me();render(1)})},
   code:m=>tryIt(async()=>{await call('/auth/v1/otp',{method:'POST',body:JSON.stringify({email:m,create_user:true})});S.f.lw=m;toast('Code sent. Check your email.');if(route()[0]==='login')render();else location.hash='/login'}),
-  verify:(m,c)=>tryIt(async()=>{keep(await call('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email:m,token:c})}));enter(ses.email);await me();toast('Logged in');location.hash='/terminal'}),
+  verify:(m,c)=>tryIt(async()=>{keep(await call('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email:m,token:c})}));enter(ses.email);await me();toast('Logged in');location.hash='/desk'}),
   out(){if(ses)fetch(url+'/auth/v1/logout',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+ses.access_token}}).catch(()=>{});ses=null;admin=false;store.set('ses',null)},
   save(){if(!on||!ses)return;clearTimeout(tm);tm=setTimeout(()=>tryIt(()=>call('/rest/v1/saved?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({user_id:ses.id,stars:S.stars,notes:S.notes})})),900)},
   async list(t){return on?await call(`/rest/v1/comments?ticker=eq.${t}&select=id,user_id,name,body,created_at&order=created_at.desc&limit=100`):(store.get('cm',[])).filter(c=>c.ticker===t).reverse()},

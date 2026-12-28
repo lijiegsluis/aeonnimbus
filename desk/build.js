@@ -1,11 +1,11 @@
-// Rebuilds terminal/index.html from src/, the site's call history, the Substack feed and the market snapshots.
-const fs=require('fs'),path=require('path'),vm=require('vm'),R=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(R,f),'utf8'),src=f=>rd('terminal/src/'+f);
+// Rebuilds desk/index.html from src/, the site's call history, the Substack feed and the market snapshots.
+const fs=require('fs'),path=require('path'),vm=require('vm'),R=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(R,f),'utf8'),src=f=>rd('desk/src/'+f);
 const s=rd('index.html'),i=s.indexOf('KNOWN_CALLS = {')+14,j=s.indexOf('function knownCallFromTitle');if(i<14||j<0)throw Error('KNOWN_CALLS not found in index.html');
 const known=vm.runInNewContext('('+s.slice(i,s.lastIndexOf('};',j)+1)+')',{});
 const calls=Object.entries(known).map(([k,c])=>({k,t:c.ticker,e:+c.entry,g:+c.target,s:+c.stop,z:parseFloat(c.size),h:c.horizon,p:c.pubDate.slice(0,10),x:c.exitPrice?+c.exitPrice:null,xd:c.exitDate?c.exitDate.slice(0,10):null,b:c.blendKey,l:c.link,th:c.thesis}));
 const strip=t=>t.replace(/<[^>]+>/g,' ').replace(/&#(\d+);/g,(a,n)=>String.fromCharCode(n)).replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 const posts=JSON.parse(rd('research-feed.json')).items.map(x=>{const c=strip(x.content),m=c.match(/^(17\d{11}|18\d{11})\b/);return{t:strip(x.title),d:m?new Date(+m[1]).toISOString().slice(0,10):x.pubDate.slice(0,10),l:x.link,s:strip(x.description),w:c.split(' ').length}}).sort((a,b)=>a.d<b.d?1:-1);
 const m=JSON.parse(rd('market-data.json')),flow=m.flow.items.map(x=>({tk:x.tk,ty:x.type,st:x.strike,ex:x.expiry,pr:x.prem,pn:x.premNum,vo:x.volOI,b:x.bias,sd:x.side,ti:x.time})),cong=m.congress.items.slice(0,90).map(x=>({po:x.pol,pa:x.party,sa:x.state,tk:x.tk,di:x.dir,am:x.amt,tr:x.traded,dc:x.disclosed,dl:x.delay,l:x.link}));
-const X=fs.existsSync(path.join(__dirname,'terminal-data.json'))?rd('terminal/terminal-data.json'):'{}',safe=t=>t.replace(/</g,'\\u003c').replace(/\u2028|\u2029/g,' ');
+const X=fs.existsSync(path.join(__dirname,'desk-data.json'))?rd('desk/desk-data.json'):'{}',safe=t=>t.replace(/</g,'\\u003c').replace(/\u2028|\u2029/g,' ');
 const html=src('page.html').replace(/\{\{(\w+)\}\}/g,(a,k)=>({css:()=>src('style.css'),data:()=>`const DATA=${safe(JSON.stringify({calls,posts,flow,cong,asof:m.generated_at,fc:m.flow.criteria,cs:m.congress.source}))};\nconst X=${safe(X)};\nconst TEXTS=${safe(src('texts.json').trim())};`,js:()=>['config.js','core.js','pages.js','more.js','research.js','app.js'].map(src).join('\n')})[k]());
-fs.writeFileSync(path.join(__dirname,'index.html'),html);console.log('terminal/index.html',html.length);
+fs.writeFileSync(path.join(__dirname,'index.html'),html);console.log('desk/index.html',html.length);

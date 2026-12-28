@@ -55,7 +55,7 @@ DATA.calls.forEach(c=>{if(c.t==='NU')c.th=NUTHESIS;if(c.t==='ORCL'&&!c.x)c.th=OR
 const reached=(t,s,g,from)=>{const y=X.px?.[t]?.y,D=X.days;if(!y)return null;const f=STOPS.filter(c=>c[1]===t).map(c=>c[0]).concat(from).sort().at(-1),o=D.length-y.length;for(let i=0;i<y.length;i++){const d=D[i+o];if(d>f&&y[i]!=null&&(y[i]<=s||y[i]>=g))return{d,v:y[i],k:y[i]<=s?'stop':'target'}}return null};
 const POS=(()=>{const g={};DATA.calls.forEach(c=>{(g[c.x?(c.b||c.k):'open-'+c.t]??=[]).push(c)});
  return Object.values(g).map(L=>{const z=L.reduce((a,c)=>a+c.z,0),e=L.reduce((a,c)=>a+c.e*c.z,0)/z,f=L[0],o=!f.x,last=o?LAST[f.t]:f.x,ret=(last/e-1)*100;
-  return{t:f.t,n:CO[f.t][0],lots:L,open:o,z,e,g:f.g,s:f.s,last,ret,pnl:ret*z*CONFIG.book.aum/1e4,hit:o?reached(f.t,f.s,f.g,L.map(c=>c.p).sort().at(-1)):null,p:L.map(c=>c.p).sort()[0],xd:f.xd,h:f.h,th:f.th,l:L.map(c=>c.l).find(Boolean),up:(f.g/last-1)*100}})})();
+  return{t:f.t,n:CO[f.t][0],lots:L,open:o,z,e,g:f.g,s:f.s,last,ret,pnl:ret*z*CONFIG.book.aum/1e4,hit:o&&!CONFIG.kept.includes(f.t)?reached(f.t,f.s,f.g,L.map(c=>c.p).sort().at(-1)):null,p:L.map(c=>c.p).sort()[0],xd:f.xd,h:f.h,th:f.th,l:L.map(c=>c.l).find(Boolean),up:(f.g/last-1)*100}})})();
 const OPEN=POS.filter(p=>p.open).sort((a,b)=>b.z-a.z||b.ret-a.ret),SHUT=POS.filter(p=>!p.open).sort((a,b)=>a.xd<b.xd?1:-1);
 const inv=OPEN.reduce((a,p)=>a+p.z,0),cash=100-inv,semi=OPEN.filter(p=>SEMI.includes(p.t)).reduce((a,p)=>a+p.z,0);
 const wins=SHUT.filter(p=>p.ret>0).length,avg=SHUT.reduce((a,p)=>a+p.ret,0)/SHUT.length,real=SHUT.reduce((a,p)=>a+p.pnl,0),unreal=OPEN.reduce((a,p)=>a+p.pnl,0);

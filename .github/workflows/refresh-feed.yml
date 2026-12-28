@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
+    inputs:
+      source:
+        description: 'auto, or rss2json to test the second source'
+        default: auto
 
 permissions:
   contents: write
@@ -19,6 +23,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Fetch Substack RSS into research-feed.json
+        env:
+          FEED_SOURCE: ${{ inputs.source }}
         run: python3 .github/scripts/refresh_feed.py
 
       - name: Commit if changed

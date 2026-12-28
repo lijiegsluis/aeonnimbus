@@ -97,6 +97,8 @@ def main():
             old = json.load(f)
 
     for name, source, wait in (("substack", from_substack, 0), ("rss2json", from_rss2json, 0), ("rss2json", from_rss2json, 20)):
+        if os.environ.get("FEED_SOURCE") == "rss2json" and name == "substack":
+            continue
         time.sleep(wait)
         try:
             feed, new = source()

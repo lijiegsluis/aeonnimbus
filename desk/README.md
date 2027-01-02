@@ -20,3 +20,6 @@ webinars, reader quotes, visit counts, paid plan.
 **Edit texts**: open `/desk/#/edit`. Without Supabase, press Download and save the file as `src/texts.json`.
 
 The login wall only hides tabs on screen: the data is inside a public page.
+
+**Sources**: `src/sources.js` holds the definition, method and origin of every company figure. Each company's figures carry
+their own collection time (`at`), so one that failed to refresh is flagged instead of looking current.

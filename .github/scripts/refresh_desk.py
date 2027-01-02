@@ -220,7 +220,10 @@ def main():
             problems.append(f"{name}: {type(e).__name__} {str(e)[:120]}")
     if "px" in new:
         new["px"], new["days"] = new["px"]
-    new["facts"] = {**old.get("facts", {}), **many("facts", facts, COVERED + PEERS + ETFS)}
+    # Each company carries the time its figures were collected: a failed one keeps its older figures and date
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    fresh = {t: {**f, "at": now} for t, f in many("facts", facts, COVERED + PEERS + ETFS).items()}
+    new["facts"] = {**old.get("facts", {}), **fresh}
     new["press"] = sorted({x["l"]: x for v in many("press", press, COVERED).values() for x in v}.values(), key=lambda x: x["d"], reverse=True)[:110]
     news = {x["l"]: x for v in many("news", feed, FEEDS, key=lambda f: f"{f[0]}/{f[2]}").values() for x in v}
     new["news"] = sorted(news.values(), key=lambda x: x["d"], reverse=True)[:120]
